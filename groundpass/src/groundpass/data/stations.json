@@ -1,0 +1,59 @@
+{
+  "_comment": "Generated from stations.yaml (same content). Generic locations, not real facilities.",
+  "stations": [
+    {
+      "name": "GS-NORTH",
+      "lat_deg": 67.0,
+      "lon_deg": 21.0,
+      "alt_m": 300,
+      "min_elevation_deg": 5,
+      "antennas": 2
+    },
+    {
+      "name": "GS-WEST",
+      "lat_deg": 35.0,
+      "lon_deg": -117.0,
+      "alt_m": 900,
+      "min_elevation_deg": 10,
+      "antennas": 1,
+      "downtime": [
+        {
+          "start": "2026-12-01T18:00:00Z",
+          "end": "2026-12-01T21:00:00Z",
+          "reason": "planned antenna maintenance"
+        }
+      ]
+    },
+    {
+      "name": "GS-EAST",
+      "lat_deg": 38.5,
+      "lon_deg": -77.5,
+      "alt_m": 100,
+      "min_elevation_deg": 10,
+      "antennas": 1
+    },
+    {
+      "name": "GS-SOUTH",
+      "lat_deg": -45.0,
+      "lon_deg": 170.0,
+      "alt_m": 50,
+      "min_elevation_deg": 5,
+      "antennas": 1
+    },
+    {
+      "name": "GS-EQUATOR",
+      "lat_deg": 2.0,
+      "lon_deg": 32.0,
+      "alt_m": 1100,
+      "min_elevation_deg": 10,
+      "antennas": 1,
+      "downtime": [
+        {
+          "start": "2026-12-02T02:00:00Z",
+          "end": "2026-12-02T04:00:00Z",
+          "reason": "power work"
+        }
+      ]
+    }
+  ]
+}

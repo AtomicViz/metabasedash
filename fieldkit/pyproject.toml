@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fieldkit"
+version = "0.1.0"
+description = "Operations-runbook agent with BM25 retrieval, citations, write-gated tools and an eval harness."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.16"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+fieldkit = "fieldkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fieldkit = ["data/*.json", "data/runbooks/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

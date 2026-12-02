@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tlmwatch console</title>
+<style>
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface2: #eef1f6; --text: #1a2230; --muted: #566175;
+  --border: #d3d9e3; --accent: #1d5fd1; --line: #1d5fd1;
+  --ok-fg: #14683a; --ok-bg: #dff3e6;
+  --yel-fg: #7a5200; --yel-bg: #fff0b8; --yel-solid: #e0a800; --yel-band: rgba(224,168,0,.16);
+  --red-fg: #a3231b; --red-bg: #fbdcd9; --red-solid: #c9332a; --red-band: rgba(201,51,42,.15);
+  --stale-fg: #424b5c; --stale-bg: #dde1e8;
+  --grid: #e1e6ee; --shadow: 0 1px 2px rgba(20,30,50,.08);
+}
+:root[data-theme="dark"] {
+  --bg: #0e131a; --surface: #161d27; --surface2: #1d2633; --text: #e5eaf1; --muted: #9ba7b9;
+  --border: #2c3748; --accent: #7aa7ff; --line: #7aa7ff;
+  --ok-fg: #6fdc99; --ok-bg: #16301f;
+  --yel-fg: #f2c94c; --yel-bg: #3a3012; --yel-solid: #e3b341; --yel-band: rgba(227,179,65,.18);
+  --red-fg: #ff8a80; --red-bg: #43211f; --red-solid: #f0584d; --red-band: rgba(240,88,77,.2);
+  --stale-fg: #b6c0d0; --stale-bg: #2a3342;
+  --grid: #263040; --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131a; --surface: #161d27; --surface2: #1d2633; --text: #e5eaf1; --muted: #9ba7b9;
+    --border: #2c3748; --accent: #7aa7ff; --line: #7aa7ff;
+    --ok-fg: #6fdc99; --ok-bg: #16301f;
+    --yel-fg: #f2c94c; --yel-bg: #3a3012; --yel-solid: #e3b341; --yel-band: rgba(227,179,65,.18);
+    --red-fg: #ff8a80; --red-bg: #43211f; --red-solid: #f0584d; --red-band: rgba(240,88,77,.2);
+    --stale-fg: #b6c0d0; --stale-bg: #2a3342;
+    --grid: #263040; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 14px 0 10px; }
+header h1 { font-size: 18px; margin: 0; letter-spacing: .02em; }
+header h1 span { color: var(--muted); font-weight: 400; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.chip { background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 2px 10px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.chip b { color: var(--text); font-weight: 600; }
+button, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, .cell:focus-visible, a:focus-visible, tr[tabindex]:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin: 14px 0; box-shadow: var(--shadow); }
+section h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.row-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.row-tools label { color: var(--muted); font-size: 12.5px; }
+.spacer { flex: 1; }
+
+/* status badges: always text + colour */
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+  padding: 1px 7px; border-radius: 4px; border: 1px solid transparent; }
+.s-ok { color: var(--ok-fg); background: var(--ok-bg); }
+.s-yellow { color: var(--yel-fg); background: var(--yel-bg); border-color: var(--yel-solid); }
+.s-red { color: var(--red-fg); background: var(--red-bg); border-color: var(--red-solid); }
+.s-stale { color: var(--stale-fg); background: var(--stale-bg); border-color: var(--muted); border-style: dashed; }
+
+/* fleet grid */
+.fleet { overflow-x: auto; }
+.grid { display: grid; gap: 6px; min-width: 760px; }
+.gh { font-size: 12px; color: var(--muted); padding: 2px 4px; align-self: end; }
+.sc { display: flex; flex-direction: column; justify-content: center; gap: 3px; font-weight: 600; padding: 2px 4px; }
+.cell { text-align: left; border: 1px solid var(--border); border-left-width: 5px; border-radius: 6px;
+  padding: 5px 8px; background: var(--surface2); display: flex; flex-direction: column; gap: 1px; min-height: 58px; }
+.cell .v { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cell .u { font-size: 11.5px; color: var(--muted); font-weight: 400; }
+.cell .t { font-size: 11px; color: var(--muted); }
+.cell.s-ok { border-left-color: var(--ok-fg); background: var(--surface2); color: var(--text); }
+.cell.s-yellow { border-left-color: var(--yel-solid); background: var(--yel-bg); color: var(--text); }
+.cell.s-red { border-left-color: var(--red-solid); background: var(--red-bg); color: var(--text); }
+.cell.s-stale { border-left-color: var(--muted); border-left-style: dashed; background: var(--stale-bg); color: var(--text); }
+.cell.sel { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+/* timeline */
+.tl-wrap { overflow-x: auto; }
+svg text { fill: var(--muted); font: 11px system-ui, sans-serif; }
+svg .lbl { fill: var(--text); font-weight: 600; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.inc-bar { cursor: pointer; }
+.inc-bar:focus-visible { outline: none; stroke: var(--accent); stroke-width: 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* table */
+.tbl-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 9px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td.wrapc { white-space: normal; min-width: 240px; color: var(--muted); }
+th { position: sticky; top: 0; background: var(--surface2); font-size: 12px; color: var(--muted); z-index: 1; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface2); }
+tbody tr.sel { background: var(--surface2); box-shadow: inset 3px 0 0 var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* chart */
+.chart-box { position: relative; }
+.chart-box svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 12px;
+  font-variant-numeric: tabular-nums; box-shadow: 0 2px 8px rgba(0,0,0,.2); display: none; white-space: nowrap; }
+.empty { color: var(--muted); padding: 24px 0; text-align: center; }
+.err { color: var(--red-fg); background: var(--red-bg); border: 1px solid var(--red-solid); border-radius: 6px; padding: 8px 12px; margin: 10px 0; }
+footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+@media (max-width: 640px) { header h1 { font-size: 16px; } section { padding: 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>tlmwatch <span>operator console</span></h1>
+  <div class="chips" id="chips" aria-live="polite"></div>
+  <button id="refresh" type="button">Refresh</button>
+  <button id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+</header>
+<div id="error"></div>
+
+<section aria-labelledby="h-fleet">
+  <h2 id="h-fleet">Fleet status</h2>
+  <div class="fleet"><div class="grid" id="fleet"></div></div>
+  <div class="legend" id="fleet-note"></div>
+</section>
+
+<section aria-labelledby="h-tl">
+  <h2 id="h-tl">Incident timeline</h2>
+  <div class="row-tools">
+    <label for="f-sev">Severity</label>
+    <select id="f-sev"><option value="">all</option><option value="red">red</option><option value="yellow">yellow</option></select>
+    <label for="f-sc">Spacecraft</label>
+    <select id="f-sc"><option value="">all</option></select>
+    <span class="spacer"></span>
+    <span id="tl-count" class="chip"></span>
+  </div>
+  <div class="tl-wrap"><svg id="timeline" role="img" aria-label="Incident timeline by spacecraft"></svg></div>
+  <div class="legend">
+    <span><i style="background:var(--red-solid)"></i>red incident</span>
+    <span><i style="background:var(--yel-solid)"></i>yellow incident</span>
+    <span>Bars are drawn at least 5 px wide; click one (or a row below) to open its channel.</span>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Sev</th><th>Spacecraft</th><th>Channel</th><th>Kind</th><th>Start (UTC)</th><th>Duration</th><th>Alarm after</th><th>What happened</th></tr></thead>
+      <tbody id="inc-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-ch">
+  <h2 id="h-ch">Channel detail</h2>
+  <div class="row-tools">
+    <label for="c-sc">Spacecraft</label><select id="c-sc"></select>
+    <label for="c-ch">Channel</label><select id="c-ch"></select>
+    <span class="spacer"></span>
+    <span role="group" aria-label="Time range">
+      <button type="button" data-range="all" aria-pressed="true">All</button>
+      <button type="button" data-range="24" aria-pressed="false">Last 24 h</button>
+      <button type="button" data-range="6" aria-pressed="false">Last 6 h</button>
+      <button type="button" data-range="inc" aria-pressed="false" title="Selected incident, plus 4 h either side">Incident &plusmn;4 h</button>
+    </span>
+  </div>
+  <div class="chart-box" id="chart-box">
+    <svg id="chart" role="img" aria-label="Channel chart"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="legend" id="chart-legend">
+    <span><i style="background:var(--line)"></i>value</span>
+    <span><i style="background:var(--yel-band);border:1px solid var(--yel-solid)"></i>yellow limit zone</span>
+    <span><i style="background:var(--red-band);border:1px solid var(--red-solid)"></i>red limit zone</span>
+    <span><i style="background:var(--red-solid);opacity:.35"></i>incident (shaded)</span>
+    <span>Line breaks are data gaps.</span>
+  </div>
+</section>
+<footer>Replay mode: times are the data's own clock (UTC), not wall-clock. Everything on this page is served locally.</footer>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATE = { summary: null, fleet: null, incidents: [], sc: null, ch: null, range: "all", selInc: null, chartData: null };
+const CHAN_ORDER = ["batt_v","bus_i","panel_temp_a","panel_temp_b","wheel_rpm","link_snr"];
+const CHAN_LABEL = { batt_v: "Battery V", bus_i: "Bus current", panel_temp_a: "Panel temp A", panel_temp_b: "Panel temp B", wheel_rpm: "Wheel speed", link_snr: "Link SNR" };
+const SEV_TEXT = { ok: "OK", yellow: "YELLOW", red: "RED", stale: "STALE" };
+
+/* ---------- time helpers (UTC) ---------- */
+const pad = (n) => String(n).padStart(2, "0");
+function fmt(ts, withDate = true) {
+  const d = new Date(ts * 1000);
+  const t = pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
+  return withDate ? d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " + t : t;
+}
+function dur(s) {
+  if (s < 90) return Math.round(s) + " s";
+  const m = Math.round(s / 60);
+  if (m < 120) return m + " min";
+  return (s / 3600).toFixed(1) + " h";
+}
+function ago(now, ts) { const s = now - ts; return s < 90 ? "now" : dur(s) + " ago"; }
+function fmtVal(v) {
+  const a = Math.abs(v);
+  return a >= 1000 ? v.toFixed(0) : a >= 100 ? v.toFixed(1) : a >= 10 ? v.toFixed(2) : v.toFixed(3);
+}
+const label = (ch) => CHAN_LABEL[ch] || ch;
+
+async function jget(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error(url + " -> HTTP " + r.status);
+  return r.json();
+}
+
+/* ---------- header ---------- */
+function renderChips() {
+  const s = STATE.summary, ing = s.ingest || {};
+  const chips = [
+    ["Data through", fmt(s.now) + " UTC"],
+    ["Window", ((s.now - s.start) / 3600).toFixed(0) + " h"],
+    ["Samples", s.n_samples.toLocaleString()],
+    ["Incidents", s.incidents.total + " (" + s.incidents.red + " red, " + s.incidents.yellow + " yellow)"],
+    ["Ingest rejects", (ing.malformed || 0) + " malformed, " + (ing.duplicates || 0) + " dup, " + (ing.out_of_order || 0) + " late"],
+  ];
+  $("chips").innerHTML = chips.map(([k, v]) => '<span class="chip">' + esc(k) + ' <b>' + esc(v) + '</b></span>').join("");
+}
+
+/* ---------- fleet grid ---------- */
+function renderFleet() {
+  const f = STATE.fleet;
+  const chans = CHAN_ORDER.filter((c) => f.spacecraft.some((s) => s.channels.some((x) => x.ch === c)));
+  const g = $("fleet");
+  g.style.gridTemplateColumns = "110px repeat(" + chans.length + ", minmax(104px, 1fr))";
+  let h = '<div class="gh"></div>' + chans.map((c) => '<div class="gh">' + esc(label(c)) + '</div>').join("");
+  for (const s of f.spacecraft) {
+    h += '<div class="sc"><span>' + esc(s.sc) + '</span><span class="badge s-' + s.status + '">' + SEV_TEXT[s.status] + '</span></div>';
+    for (const c of chans) {
+      const x = s.channels.find((y) => y.ch === c);
+      if (!x) { h += "<div></div>"; continue; }
+      const sel = STATE.sc === s.sc && STATE.ch === c ? " sel" : "";
+      h += '<button type="button" class="cell s-' + x.status + sel + '" data-sc="' + esc(s.sc) + '" data-ch="' + esc(c) +
+        '" aria-label="' + esc(s.sc + " " + label(c) + " " + SEV_TEXT[x.status] + ", " + fmtVal(x.value) + " " + x.unit) + '">' +
+        '<span class="badge s-' + x.status + '" style="align-self:flex-start">' + SEV_TEXT[x.status] + '</span>' +
+        '<span class="v">' + fmtVal(x.value) + ' <span class="u">' + esc(x.unit) + '</span></span>' +
+        '<span class="t">' + ago(f.now, x.last_ts) + '</span></button>';
+    }
+  }
+  g.innerHTML = h;
+  g.querySelectorAll(".cell").forEach((b) => b.addEventListener("click", () => selectSeries(b.dataset.sc, b.dataset.ch, null)));
+  $("fleet-note").textContent = "Status = worst of: last value vs hard limits, no data for 5+ intervals, and any incident that ended in the last " +
+    Math.round(f.active_window_s / 60) + " min of data.";
+}
+
+/* ---------- incident timeline ---------- */
+function filteredIncidents() {
+  const sev = $("f-sev").value, sc = $("f-sc").value;
+  return STATE.incidents.filter((i) => (!sev || i.severity === sev) && (!sc || i.sc === sc));
+}
+function ticks(t0, t1, maxTicks) {
+  const steps = [600, 1800, 3600, 3 * 3600, 6 * 3600, 12 * 3600, 86400];
+  let st = steps[steps.length - 1];
+  for (const s of steps) if ((t1 - t0) / s <= maxTicks) { st = s; break; }
+  const out = [];
+  for (let t = Math.ceil(t0 / st) * st; t <= t1; t += st) out.push(t);
+  return { out, st };
+}
+function tickLabel(t, st) {
+  const d = new Date(t * 1000);
+  if (st >= 86400 || (d.getUTCHours() === 0 && d.getUTCMinutes() === 0)) return pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " 00:00";
+  return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
+}
+function renderTimeline() {
+  const s = STATE.summary, svg = $("timeline");
+  const scs = s.spacecraft, W = 1100, L = 92, R = 12, T = 8, rowH = 28, B = 24;
+  const H = T + rowH * scs.length + B;
+  const t0 = s.start, t1 = s.now, x = (t) => L + (t - t0) / Math.max(1, t1 - t0) * (W - L - R);
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.style.minWidth = "720px"; svg.style.width = "100%"; svg.style.height = "auto";
+  let h = "";
+  const tk = ticks(t0, t1, 14);
+  for (const t of tk.out) {
+    h += '<line class="gridline" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + T + '" y2="' + (H - B) + '"/>' +
+      '<text x="' + x(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + tickLabel(t, tk.st) + '</text>';
+  }
+  scs.forEach((sc, i) => {
+    const y = T + i * rowH;
+    h += '<line class="gridline" x1="' + L + '" x2="' + (W - R) + '" y1="' + (y + rowH) + '" y2="' + (y + rowH) + '"/>' +
+      '<text class="lbl" x="4" y="' + (y + rowH / 2 + 4) + '">' + esc(sc) + '</text>';
+  });
+  const list = filteredIncidents();
+  list.forEach((inc) => {
+    const i = scs.indexOf(inc.sc); if (i < 0) return;
+    const y = T + i * rowH + 5, x0 = x(inc.start), w = Math.max(5, x(inc.end) - x0);
+    const col = inc.severity === "red" ? "var(--red-solid)" : "var(--yel-solid)";
+    const sel = STATE.selInc === inc.id;
+    h += '<rect class="inc-bar" tabindex="0" role="button" data-id="' + esc(inc.id) + '" x="' + x0.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) +
+      '" height="' + (rowH - 10) + '" rx="2" fill="' + col + '" stroke="' + (sel ? "var(--text)" : "var(--surface)") + '" stroke-width="' + (sel ? 2 : 1) +
+      '"><title>' + esc(inc.id + " " + inc.severity + " " + inc.sc + " " + label(inc.ch) + " " + inc.kind + " " + fmt(inc.start)) + '</title></rect>';
+  });
+  svg.innerHTML = h;
+  svg.querySelectorAll(".inc-bar").forEach((r) => {
+    const go = () => { const inc = STATE.incidents.find((i) => i.id === r.dataset.id); selectSeries(inc.sc, inc.ch, inc); };
+    r.addEventListener("click", go);
+    r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  $("tl-count").textContent = list.length + " of " + STATE.incidents.length + " incidents";
+  $("inc-body").innerHTML = list.slice().sort((a, b) => a.start - b.start).map((i) =>
+    '<tr tabindex="0" data-id="' + esc(i.id) + '" class="' + (STATE.selInc === i.id ? "sel" : "") + '"><td class="num">' + esc(i.id) +
+    '</td><td><span class="badge s-' + i.severity + '">' + i.severity.toUpperCase() + '</span></td><td>' + esc(i.sc) + '</td><td>' + esc(label(i.ch)) +
+    '</td><td>' + esc(i.kind) + '</td><td class="num">' + fmt(i.start) + '</td><td class="num">' + dur(i.end - i.start + 60) +
+    '</td><td class="num">' + dur(Math.max(0, i.detected_at - i.start)) + '</td><td class="wrapc">' + esc(i.summary) + '</td></tr>').join("");
+  $("inc-body").querySelectorAll("tr").forEach((r) => {
+    const go = () => { const inc = STATE.incidents.find((i) => i.id === r.dataset.id); selectSeries(inc.sc, inc.ch, inc); };
+    r.addEventListener("click", go);
+    r.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  });
+}
+
+/* ---------- channel chart ---------- */
+function fillSelectors() {
+  const f = STATE.fleet;
+  $("c-sc").innerHTML = f.spacecraft.map((s) => '<option value="' + esc(s.sc) + '">' + esc(s.sc) + '</option>').join("");
+  const scSel = $("f-sc");
+  if (scSel.options.length <= 1) scSel.innerHTML += f.spacecraft.map((s) => '<option value="' + esc(s.sc) + '">' + esc(s.sc) + '</option>').join("");
+}
+function fillChannels() {
+  const s = STATE.fleet.spacecraft.find((x) => x.sc === STATE.sc) || STATE.fleet.spacecraft[0];
+  $("c-ch").innerHTML = s.channels.map((c) => '<option value="' + esc(c.ch) + '">' + esc(label(c.ch)) + '</option>').join("");
+}
+function viewRange() {
+  const s = STATE.summary;
+  if (STATE.selInc && STATE.range === "inc") {
+    const i = STATE.incidents.find((x) => x.id === STATE.selInc);
+    if (i) return [Math.max(s.start, i.start - 4 * 3600), Math.min(s.now, i.end + 4 * 3600)];
+  }
+  if (STATE.range === "24") return [Math.max(s.start, s.now - 24 * 3600), s.now];
+  if (STATE.range === "6") return [Math.max(s.start, s.now - 6 * 3600), s.now];
+  return [s.start, s.now];
+}
+function setRangeButtons() {
+  document.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === STATE.range)));
+}
+function selectSeries(sc, ch, inc) {
+  STATE.sc = sc; STATE.ch = ch; STATE.selInc = inc ? inc.id : null;
+  if (inc) STATE.range = "inc"; else if (STATE.range === "inc") STATE.range = "all";
+  $("c-sc").value = sc; fillChannels(); $("c-ch").value = ch;
+  setRangeButtons();
+  try { history.replaceState(null, "", "#" + encodeURIComponent(sc) + "/" + encodeURIComponent(ch)); } catch (e) {}
+  renderFleet(); renderTimeline(); loadChart();
+  $("h-ch").scrollIntoView({ block: "nearest" });
+}
+async function loadChart() {
+  const [a, b] = viewRange();
+  try {
+    const d = await jget("/api/series?sc=" + encodeURIComponent(STATE.sc) + "&ch=" + encodeURIComponent(STATE.ch) +
+      "&start=" + Math.floor(a) + "&end=" + Math.ceil(b) + "&max_points=1400");
+    STATE.chartData = { d, a, b };
+    drawChart();
+  } catch (e) { showError(e); }
+}
+function drawChart() {
+  const { d, a, b } = STATE.chartData, svg = $("chart");
+  const W = 1100, H = 340, L = 64, R = 16, T = 12, B = 30;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.setAttribute("aria-label", label(d.ch) + " for " + d.sc + ", " + d.incidents.length + " incident(s) in view");
+  const pts = d.points;
+  if (!pts.length) { svg.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle">No samples in this range</text>'; return; }
+  let lo = Infinity, hi = -Infinity;
+  for (const p of pts) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
+  const span = Math.max(hi - lo, 1e-9);
+  const lim = d.limits || {}, extra = span * 1.0;
+  let ylo = lo - span * 0.08, yhi = hi + span * 0.08;
+  for (const k of ["red_low", "yellow_low"]) if (k in lim && lim[k] >= lo - extra) ylo = Math.min(ylo, lim[k] - span * 0.05);
+  for (const k of ["red_high", "yellow_high"]) if (k in lim && lim[k] <= hi + extra) yhi = Math.max(yhi, lim[k] + span * 0.05);
+  const x = (t) => L + (t - a) / Math.max(1, b - a) * (W - L - R);
+  const y = (v) => T + (1 - (v - ylo) / (yhi - ylo)) * (H - T - B);
+  const clampY = (v) => Math.max(T, Math.min(H - B, y(v)));
+  let h = "";
+  // y grid + labels
+  const nt = 5;
+  for (let i = 0; i <= nt; i++) {
+    const v = ylo + (yhi - ylo) * i / nt;
+    h += '<line class="gridline" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' +
+      '<text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + fmtVal(v) + '</text>';
+  }
+  const tk = ticks(a, b, 10);
+  for (const t of tk.out) {
+    h += '<line class="gridline" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + T + '" y2="' + (H - B) + '"/>' +
+      '<text x="' + x(t) + '" y="' + (H - 10) + '" text-anchor="middle">' + tickLabel(t, tk.st) + '</text>';
+  }
+  h += '<text x="14" y="' + (T + (H - T - B) / 2) + '" transform="rotate(-90 14 ' + (T + (H - T - B) / 2) + ')" text-anchor="middle">' + esc(d.unit) + '</text>';
+  // limit bands
+  const band = (v0, v1, cls) => {
+    const ya = clampY(v0), yb = clampY(v1);
+    if (Math.abs(ya - yb) < 0.5) return "";
+    return '<rect x="' + L + '" y="' + Math.min(ya, yb) + '" width="' + (W - L - R) + '" height="' + Math.abs(ya - yb) + '" fill="var(--' + cls + '-band)"/>';
+  };
+  if ("yellow_high" in lim) h += band(lim.yellow_high, "red_high" in lim ? lim.red_high : yhi, "yel");
+  if ("red_high" in lim) h += band(lim.red_high, yhi, "red");
+  if ("yellow_low" in lim) h += band(lim.yellow_low, "red_low" in lim ? lim.red_low : ylo, "yel");
+  if ("red_low" in lim) h += band(lim.red_low, ylo, "red");
+  for (const k of Object.keys(lim)) {
+    const v = lim[k];
+    if (v < ylo || v > yhi) continue;
+    const red = k.startsWith("red");
+    h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--' + (red ? "red" : "yel") + '-solid)" stroke-width="1" stroke-dasharray="' + (red ? "6 3" : "2 3") + '"/>' +
+      '<text x="' + (W - R - 4) + '" y="' + (y(v) - 3) + '" text-anchor="end">' + esc(k.replace("_", " ")) + " " + v + '</text>';
+  }
+  // incident shading
+  for (const i of d.incidents) {
+    const x0 = Math.max(L, x(i.start)), x1 = Math.min(W - R, x(i.end)), w = Math.max(3, x1 - x0);
+    const col = i.severity === "red" ? "var(--red-solid)" : "var(--yel-solid)";
+    const sel = STATE.selInc === i.id;
+    h += '<rect x="' + x0 + '" y="' + T + '" width="' + w + '" height="' + (H - T - B) + '" fill="' + col + '" opacity="' + (sel ? 0.30 : 0.18) + '"/>' +
+      '<line x1="' + x0 + '" x2="' + x0 + '" y1="' + T + '" y2="' + (H - B) + '" stroke="' + col + '" stroke-width="1.5"/>' +
+      '<text x="' + (x0 + 3) + '" y="' + (T + 11) + '">' + esc(i.id + " " + i.kind) + '</text>';
+  }
+  // line, broken at data gaps
+  const gaps = d.gaps || [];
+  let path = "", pen = false, prev = null;
+  for (const p of pts) {
+    if (prev && gaps.some((g) => g[0] >= prev[0] && g[0] <= p[0])) pen = false;
+    path += (pen ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1);
+    pen = true; prev = p;
+  }
+  h += '<path d="' + path + '" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linejoin="round"/>';
+  if (pts.length < 200) pts.forEach((p) => { h += '<circle cx="' + x(p[0]).toFixed(1) + '" cy="' + y(p[1]).toFixed(1) + '" r="1.8" fill="var(--line)"/>'; });
+  h += '<line id="xh" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-width="1" style="display:none"/>' +
+    '<circle id="xc" r="4" fill="var(--surface)" stroke="var(--line)" stroke-width="2" style="display:none"/>' +
+    '<rect id="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/>';
+  svg.innerHTML = h;
+  // hover
+  const hit = $("hit"), tip = $("tip");
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect(), cx = ev.clientX;
+    const t = a + ((cx - r.left) / r.width * W - L) / (W - L - R) * (b - a);
+    let lo2 = 0, hi2 = pts.length - 1;
+    while (lo2 < hi2) { const m = (lo2 + hi2) >> 1; if (pts[m][0] < t) lo2 = m + 1; else hi2 = m; }
+    if (lo2 > 0 && Math.abs(pts[lo2 - 1][0] - t) < Math.abs(pts[lo2][0] - t)) lo2--;
+    const p = pts[lo2], px = x(p[0]), py = y(p[1]);
+    const xh = $("xh"), xc = $("xc");
+    xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.style.display = "";
+    xc.setAttribute("cx", px); xc.setAttribute("cy", py); xc.style.display = "";
+    tip.textContent = fmt(p[0]) + " UTC   " + fmtVal(p[1]) + " " + d.unit;
+    tip.style.display = "block";
+    const bx = $("chart-box").getBoundingClientRect();
+    let left = px / W * r.width + 10;
+    if (left + 200 > bx.width) left = px / W * r.width - 210;
+    tip.style.left = Math.max(4, left) + "px"; tip.style.top = (py / H * r.height - 30) + "px";
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; $("xh").style.display = "none"; $("xc").style.display = "none"; });
+}
+
+/* ---------- boot ---------- */
+function showError(e) { $("error").innerHTML = '<div class="err" role="alert">' + esc(e.message || e) + '</div>'; }
+async function load(first) {
+  try {
+    const [summary, fleet, inc] = await Promise.all([jget("/api/summary"), jget("/api/fleet"), jget("/api/incidents")]);
+    $("error").innerHTML = "";
+    STATE.summary = summary; STATE.fleet = fleet; STATE.incidents = inc.incidents;
+    if (!summary.now) { $("fleet").innerHTML = '<div class="empty">No data in the database yet. Run: tlmwatch ingest ...</div>'; return; }
+    if (first) {
+      fillSelectors();
+      const m = decodeURIComponent(location.hash.slice(1)).split("/");
+      const ok = fleet.spacecraft.find((s) => s.sc === m[0]);
+      STATE.sc = ok ? m[0] : fleet.spacecraft[0].sc;
+      const s = fleet.spacecraft.find((x) => x.sc === STATE.sc);
+      STATE.ch = ok && s.channels.some((c) => c.ch === m[1]) ? m[1] : s.channels[0].ch;
+      // default to the first red incident if nothing was requested
+      if (!ok && inc.incidents.length) {
+        const pick = inc.incidents.find((i) => i.severity === "red") || inc.incidents[0];
+        STATE.sc = pick.sc; STATE.ch = pick.ch; STATE.selInc = pick.id; STATE.range = "inc";
+      }
+      $("c-sc").value = STATE.sc; fillChannels(); $("c-ch").value = STATE.ch; setRangeButtons();
+    }
+    renderChips(); renderFleet(); renderTimeline(); await loadChart();
+  } catch (e) { showError(e); }
+}
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
+}
+function currentTheme() {
+  const t = document.documentElement.getAttribute("data-theme");
+  if (t) return t;
+  return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+try { const t = localStorage.getItem("tlmwatch-theme"); if (t) applyTheme(t); } catch (e) {}
+$("theme").addEventListener("click", () => {
+  const n = currentTheme() === "dark" ? "light" : "dark";
+  applyTheme(n);
+  try { localStorage.setItem("tlmwatch-theme", n); } catch (e) {}
+});
+$("refresh").addEventListener("click", () => load(false));
+$("f-sev").addEventListener("change", renderTimeline);
+$("f-sc").addEventListener("change", renderTimeline);
+$("c-sc").addEventListener("change", () => { fillChannels(); selectSeries($("c-sc").value, $("c-ch").value, null); });
+$("c-ch").addEventListener("change", () => selectSeries($("c-sc").value, $("c-ch").value, null));
+document.querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.range === "inc" && !STATE.selInc) return;
+  STATE.range = b.dataset.range; setRangeButtons(); loadChart();
+}));
+load(true);
+setInterval(() => load(false), 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tlmwatch"
+version = "0.1.0"
+description = "Telemetry ingest, anomaly detection and an operator console (stdlib only)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+tlmwatch = "tlmwatch.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tlmwatch*"]
+
+[tool.setuptools.package-data]
+tlmwatch = ["*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

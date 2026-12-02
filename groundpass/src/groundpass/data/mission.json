@@ -1,0 +1,41 @@
+{
+  "_comment": "Per-satellite demand for the sample network. priority: 1 = most important. required_minutes_per_day: contact time the operator needs per 24 h planning day.",
+  "defaults": {
+    "priority": 3,
+    "required_minutes_per_day": 20
+  },
+  "satellites": {
+    "SYNTH-SSO-A": {
+      "priority": 1,
+      "required_minutes_per_day": 150
+    },
+    "SYNTH-SSO-B": {
+      "priority": 1,
+      "required_minutes_per_day": 150
+    },
+    "SYNTH-SSO-C": {
+      "priority": 2,
+      "required_minutes_per_day": 100
+    },
+    "SYNTH-MID-A": {
+      "priority": 2,
+      "required_minutes_per_day": 100
+    },
+    "SYNTH-MID-B": {
+      "priority": 3,
+      "required_minutes_per_day": 100
+    },
+    "SYNTH-POLAR-A": {
+      "priority": 2,
+      "required_minutes_per_day": 100
+    },
+    "SYNTH-INCL-A": {
+      "priority": 3,
+      "required_minutes_per_day": 60
+    },
+    "SYNTH-EQ-A": {
+      "priority": 1,
+      "required_minutes_per_day": 120
+    }
+  }
+}
