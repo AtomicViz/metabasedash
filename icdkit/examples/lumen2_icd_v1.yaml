@@ -1,0 +1,124 @@
+# LUMEN-2 radiometer payload interface control document, source of truth.
+# Fictional example for icdkit.
+icd:
+  name: LUMEN-2 Payload
+  version: "1.0"
+  customer: Halcyon Earth Observation (fictional)
+  description: >-
+    Telemetry and command packets between the LUMEN-2 radiometer payload and the host
+    spacecraft over a point-to-point serial link.
+  requirements_file: lumen2_requirements.yaml
+  packet_id_bits: 8
+  byte_order: big
+
+packets:
+  - id: 0x01
+    name: HK_TLM
+    direction: telemetry
+    description: Housekeeping telemetry, sent at 1 Hz.
+    crc16: ccitt-false
+    requirements: [HEO-IF-001, HEO-IF-030, HEO-IF-031]
+    fields:
+      - {name: uptime_s, type: uint, bits: 32, units: s, requirements: [HEO-IF-007], description: Seconds since payload boot.}
+      - name: bus_voltage
+        type: uint
+        bits: 12
+        units: V
+        calibration: {scale: 0.01}
+        range: [20.0, 34.0]
+        requirements: [HEO-IF-002]
+        description: Payload bus voltage.
+      - {type: spare, bits: 4}
+      - name: temp_detector
+        type: int
+        bits: 10
+        units: degC
+        calibration: {scale: 0.25}
+        range: [-60.0, 60.0]
+        requirements: [HEO-IF-003]
+        description: Focal plane detector temperature.
+      - name: temp_electronics
+        type: int
+        bits: 10
+        units: degC
+        calibration: {scale: 0.25}
+        range: [-40.0, 85.0]
+        requirements: [HEO-IF-003]
+        description: Electronics board temperature.
+      - name: power_state
+        type: enum
+        bits: 3
+        requirements: [HEO-IF-004]
+        values: {0: POWER_OFF, 1: STANDBY, 2: WARMUP, 3: OPERATE, 4: SAFE}
+        description: Payload power state machine.
+      - name: heater_on
+        type: enum
+        bits: 1
+        requirements: [HEO-IF-004]
+        values: {0: HEATER_OFF, 1: HEATER_ON}
+      - {name: cmd_count, type: uint, bits: 8, requirements: [HEO-IF-005], description: Commands accepted since boot (wraps at 255).}
+      - {name: cmd_reject_count, type: uint, bits: 8, requirements: [HEO-IF-005], description: Commands rejected since boot (wraps at 255).}
+      - {name: fault_flags, type: uint, bits: 16, requirements: [HEO-IF-006], description: "Fault bitmap, bit 0 = LSB. 0 means no faults."}
+      - {type: spare, bits: 8, description: Reserved for future housekeeping.}
+
+  - id: 0x02
+    name: STATUS_TLM
+    direction: telemetry
+    description: Payload status, sent at 10 Hz in OPERATE and on request otherwise.
+    crc16: ccitt-false
+    requirements: [HEO-IF-010, HEO-IF-030, HEO-IF-031]
+    fields:
+      - name: mode
+        type: enum
+        bits: 3
+        values: {0: IDLE, 1: CALIBRATE, 2: IMAGING, 3: DOWNLINK}
+        description: Operating mode.
+      - name: cal_lamp
+        type: enum
+        bits: 1
+        requirements: [HEO-IF-040]
+        values: {0: LAMP_OFF, 1: LAMP_ON}
+      - {name: detector_gain, type: uint, bits: 6, range: [1, 48], description: Detector gain setting.}
+      - name: last_cmd_status
+        type: enum
+        bits: 2
+        requirements: [HEO-IF-011]
+        values: {0: OK, 1: REJECTED, 2: BAD_CRC, 3: EXEC_FAIL}
+      - {type: spare, bits: 4}
+      - {name: frame_counter, type: uint, bits: 24, description: Frames captured since boot (wraps).}
+      - {name: exposure_ms, type: float32, units: ms, range: [0.1, 500.0], description: Current exposure time.}
+      - name: line_rate_hz
+        type: uint
+        bits: 16
+        units: Hz
+        calibration: {scale: 0.1}
+        range: [0, 1000]
+        description: Scan line rate.
+      - {name: last_cmd_id, type: uint, bits: 8, requirements: [HEO-IF-011], description: Packet id of the last command received.}
+      - {name: fw_version, type: bytes, length: 3, requirements: [HEO-IF-012], description: "Firmware version as major, minor, patch bytes."}
+
+  - id: 0x81
+    name: CMD_SET_MODE
+    direction: command
+    description: Set the payload operating mode.
+    crc16: ccitt-false
+    requirements: [HEO-IF-020, HEO-IF-030, HEO-IF-031]
+    fields:
+      - name: mode
+        type: enum
+        bits: 3
+        values: {0: IDLE, 1: CALIBRATE, 2: IMAGING, 3: DOWNLINK}
+      - {type: spare, bits: 5}
+      - {name: arm_key, type: bytes, length: 2, requirements: [HEO-IF-022], description: "Must be 0xA55A or the command is rejected."}
+
+  - id: 0x82
+    name: CMD_SET_EXPOSURE
+    direction: command
+    description: Set exposure time and detector gain. All fields byte-aligned, little-endian.
+    byte_order: little
+    crc16: ccitt-false
+    requirements: [HEO-IF-021, HEO-IF-030, HEO-IF-031]
+    fields:
+      - {name: exposure_ms, type: float32, units: ms, range: [0.1, 500.0]}
+      - {name: gain, type: uint, bits: 8, range: [1, 48]}
+      - {name: arm_key, type: bytes, length: 2, requirements: [HEO-IF-022], description: "Must be 0xA55A or the command is rejected."}

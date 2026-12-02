@@ -1,0 +1,10 @@
+icd: {name: Demo, version: "0.1", requirements_file: lumen2_requirements.yaml}
+packets:
+  - id: 1
+    name: DEMO
+    direction: telemetry
+    requirements: [HEO-IF-999]
+    fields:
+      - {name: a, type: uint, bits: 8, range: [0, 300]}
+      - {name: b, type: enum, bits: 2, values: {0: LOW, 4: HIGH}}
+      - {name: c, type: uint, bits: 8, offset: 12}

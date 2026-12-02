@@ -1,0 +1,22 @@
+# Fictional customer requirements for the (fictional) LUMEN-2 radiometer payload.
+document: HEO-LUMEN2-IRD-001 Rev B
+customer: Halcyon Earth Observation (fictional)
+requirements:
+  - {id: HEO-IF-001, category: telemetry, text: "The payload shall report housekeeping telemetry in a single fixed-length packet."}
+  - {id: HEO-IF-002, category: telemetry, text: "Housekeeping shall include the payload bus voltage with a resolution of 0.01 V or better."}
+  - {id: HEO-IF-003, category: telemetry, text: "Housekeeping shall include detector and electronics temperatures with a resolution of 0.25 degC or better."}
+  - {id: HEO-IF-004, category: telemetry, text: "Housekeeping shall report the payload power state and heater state."}
+  - {id: HEO-IF-005, category: telemetry, text: "Housekeeping shall report counts of accepted and rejected commands."}
+  - {id: HEO-IF-006, category: telemetry, text: "Housekeeping shall report a fault bitmap of at least 16 flags."}
+  - {id: HEO-IF-007, category: telemetry, text: "Housekeeping shall report payload uptime in whole seconds."}
+  - {id: HEO-IF-010, category: telemetry, text: "The payload shall provide a status packet reporting operating mode, detector gain, exposure time, line rate and frame counter."}
+  - {id: HEO-IF-011, category: telemetry, text: "The status packet shall report the identifier and result of the last command received."}
+  - {id: HEO-IF-012, category: telemetry, text: "The status packet shall report the installed firmware version."}
+  - {id: HEO-IF-020, category: command, text: "The payload shall accept a command to set the operating mode."}
+  - {id: HEO-IF-021, category: command, text: "The payload shall accept a command to set exposure time (0.1 to 500 ms) and detector gain (1 to 48)."}
+  - {id: HEO-IF-022, category: command, text: "Commands that change radiometric configuration shall require a 2-byte arming key."}
+  - {id: HEO-IF-030, category: protocol, text: "Every packet shall end with a CRC-16, and the payload shall reject commands whose CRC does not match."}
+  - {id: HEO-IF-031, category: protocol, text: "Every packet shall begin with an 8-bit packet identifier."}
+  - {id: HEO-IF-040, category: command, text: "The payload shall provide a calibration lamp on/off control."}
+  - {id: HEO-IF-060, category: telemetry, text: "The payload shall report focal-plane vacuum pressure in housekeeping."}
+  - {id: HEO-IF-061, category: command, text: "The payload shall accept a time-tag synchronisation command."}
