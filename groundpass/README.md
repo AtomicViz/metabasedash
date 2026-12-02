@@ -35,7 +35,9 @@ groundpass schedule --json out/schedule.json --html out/schedule.html
 groundpass whatif --drop-station GS-EQUATOR
 ```
 
-`mkdir out` first if it does not exist. With no `--tle`/`--stations`/`--mission`
+`mkdir out` first if it does not exist. Pre-generated outputs from the sample
+data (text, JSON and the HTML timelines) are in `examples/`; open
+`examples/schedule.html` in a browser to see the timeline without installing anything. With no `--tle`/`--stations`/`--mission`
 the bundled sample files are used, and the window starts at the latest TLE
 epoch (floored to the hour) and runs for `--hours` (default 24). Your own data:
 

@@ -276,7 +276,7 @@ def schedule_html(res: ScheduleResult, title: str = "groundpass contact plan", n
 <h2>By satellite</h2>
 <div class="card">{_gantt(sat_rows, axis, label_w, width, "Contacts by satellite")}
 <ul class="legend"><li><i style="background:var(--pass)"></i>visible from some station</li>
-<li>coloured bar: booked contact, labelled with station</li></ul></div>
+<li>coloured bar: booked contact (hover for station, times, elevation)</li></ul></div>
 <h2>Demand</h2>
 <div class="card"><table><thead><tr><th>satellite</th><th class=n>priority</th><th class=n>need min</th>
 <th class=n>booked min</th><th>status</th><th class=n>contacts</th><th class=n>visible min</th>

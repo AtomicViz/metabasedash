@@ -1,0 +1,169 @@
+{
+  "dropped_station": "GS-NORTH",
+  "contacts_before": 107,
+  "contacts_after": 91,
+  "unmet_minutes_before": 9.5,
+  "unmet_minutes_after": 188.4,
+  "satellites_short_before": [
+    "SYNTH-EQ-A",
+    "SYNTH-SSO-B"
+  ],
+  "satellites_short_after": [
+    "SYNTH-EQ-A",
+    "SYNTH-SSO-A",
+    "SYNTH-SSO-B",
+    "SYNTH-SSO-C"
+  ],
+  "satellites": [
+    {
+      "satellite": "SYNTH-SSO-A",
+      "priority": 1,
+      "required_min": 150.0,
+      "visible_min_before": 176.7,
+      "visible_min_after": 93.6,
+      "booked_min_before": 150.0,
+      "booked_min_after": 80.7,
+      "met_before": true,
+      "met_after": false,
+      "max_gap_h_before": 3.83,
+      "max_gap_h_after": 4.07,
+      "lost_all_visibility": false
+    },
+    {
+      "satellite": "SYNTH-SSO-B",
+      "priority": 1,
+      "required_min": 150.0,
+      "visible_min_before": 159.4,
+      "visible_min_after": 84.4,
+      "booked_min_before": 146.3,
+      "booked_min_after": 71.5,
+      "met_before": false,
+      "met_after": false,
+      "max_gap_h_before": 3.81,
+      "max_gap_h_after": 4.02,
+      "lost_all_visibility": false
+    },
+    {
+      "satellite": "SYNTH-SSO-C",
+      "priority": 2,
+      "required_min": 100.0,
+      "visible_min_before": 181.9,
+      "visible_min_after": 98.0,
+      "booked_min_before": 100.0,
+      "booked_min_after": 65.2,
+      "met_before": true,
+      "met_after": false,
+      "max_gap_h_before": 8.64,
+      "max_gap_h_after": 3.74,
+      "lost_all_visibility": false
+    },
+    {
+      "satellite": "SYNTH-MID-A",
+      "priority": 2,
+      "required_min": 100.0,
+      "visible_min_before": 171.0,
+      "visible_min_after": 152.0,
+      "booked_min_before": 102.9,
+      "booked_min_after": 102.8,
+      "met_before": true,
+      "met_after": true,
+      "max_gap_h_before": 4.11,
+      "max_gap_h_after": 4.08,
+      "lost_all_visibility": false
+    },
+    {
+      "satellite": "SYNTH-MID-B",
+      "priority": 3,
+      "required_min": 100.0,
+      "visible_min_before": 167.9,
+      "visible_min_after": 148.6,
+      "booked_min_before": 100.9,
+      "booked_min_after": 102.3,
+      "met_before": true,
+      "met_after": true,
+      "max_gap_h_before": 4.04,
+      "max_gap_h_after": 4.04,
+      "lost_all_visibility": false
+    },
+    {
+      "satellite": "SYNTH-POLAR-A",
+      "priority": 2,
+      "required_min": 100.0,
+      "visible_min_before": 192.8,
+      "visible_min_after": 108.2,
+      "booked_min_before": 102.8,
+      "booked_min_after": 100.0,
+      "met_before": true,
+      "met_after": true,
+      "max_gap_h_before": 3.91,
+      "max_gap_h_after": 3.33,
+      "lost_all_visibility": false
+    },
+    {
+      "satellite": "SYNTH-INCL-A",
+      "priority": 3,
+      "required_min": 60.0,
+      "visible_min_before": 237.4,
+      "visible_min_after": 155.8,
+      "booked_min_before": 60.0,
+      "booked_min_after": 60.0,
+      "met_before": true,
+      "met_after": true,
+      "max_gap_h_before": 13.71,
+      "max_gap_h_after": 12.78,
+      "lost_all_visibility": false
+    },
+    {
+      "satellite": "SYNTH-EQ-A",
+      "priority": 1,
+      "required_min": 120.0,
+      "visible_min_before": 123.4,
+      "visible_min_after": 123.4,
+      "booked_min_before": 114.2,
+      "booked_min_after": 114.2,
+      "met_before": false,
+      "met_after": false,
+      "max_gap_h_before": 3.31,
+      "max_gap_h_after": 3.31,
+      "lost_all_visibility": false
+    }
+  ],
+  "unmet_after": [
+    {
+      "satellite": "SYNTH-SSO-A",
+      "day": 0,
+      "required_min": 150.0,
+      "scheduled_min": 80.7,
+      "shortfall_min": 69.3,
+      "reason": "insufficient_visibility",
+      "detail": "only 93.6 min above the mask across all stations"
+    },
+    {
+      "satellite": "SYNTH-SSO-B",
+      "day": 0,
+      "required_min": 150.0,
+      "scheduled_min": 71.5,
+      "shortfall_min": 78.5,
+      "reason": "insufficient_visibility",
+      "detail": "only 84.4 min above the mask across all stations"
+    },
+    {
+      "satellite": "SYNTH-SSO-C",
+      "day": 0,
+      "required_min": 100.0,
+      "scheduled_min": 65.2,
+      "shortfall_min": 34.8,
+      "reason": "insufficient_visibility",
+      "detail": "only 98.0 min above the mask across all stations"
+    },
+    {
+      "satellite": "SYNTH-EQ-A",
+      "day": 0,
+      "required_min": 120.0,
+      "scheduled_min": 114.2,
+      "shortfall_min": 5.8,
+      "reason": "station_downtime",
+      "detail": "downtime leaves 114.4 of 123.4 visible min"
+    }
+  ]
+}

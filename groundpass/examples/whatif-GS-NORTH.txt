@@ -1,1 +1,23 @@
-[groundpass] using bundled sample data (TLE + stations); synthetic, not real spacecraft
+WHAT-IF: lose station GS-NORTH
+
+satellite      prio  need min     visible min      booked min   longest gap h  status
+-------------  ----  --------  --------------  --------------  --------------  ---------------
+SYNTH-SSO-A       1     150.0   176.7 -> 93.6   150.0 -> 80.7    3.83 -> 4.07  NOW SHORT
+SYNTH-SSO-B       1     150.0   159.4 -> 84.4   146.3 -> 71.5    3.81 -> 4.02  short (already)
+SYNTH-SSO-C       2     100.0   181.9 -> 98.0   100.0 -> 65.2    8.64 -> 3.74  NOW SHORT
+SYNTH-MID-A       2     100.0  171.0 -> 152.0  102.9 -> 102.8    4.11 -> 4.08  met
+SYNTH-MID-B       3     100.0  167.9 -> 148.6  100.9 -> 102.3    4.04 -> 4.04  met
+SYNTH-POLAR-A     2     100.0  192.8 -> 108.2  102.8 -> 100.0    3.91 -> 3.33  met
+SYNTH-INCL-A      3      60.0  237.4 -> 155.8    60.0 -> 60.0  13.71 -> 12.78  met
+SYNTH-EQ-A        1     120.0  123.4 -> 123.4  114.2 -> 114.2    3.31 -> 3.31  short (already)
+
+contacts: 107 -> 91   unmet minutes: 9.5 -> 188.4
+newly short: SYNTH-SSO-A, SYNTH-SSO-C
+
+UNMET DEMAND WITHOUT GS-NORTH
+satellite    day  short min  reason                   detail
+-----------  ---  ---------  -----------------------  ------------------------------------------------
+SYNTH-SSO-A    0       69.3  insufficient_visibility  only 93.6 min above the mask across all stations
+SYNTH-SSO-B    0       78.5  insufficient_visibility  only 84.4 min above the mask across all stations
+SYNTH-SSO-C    0       34.8  insufficient_visibility  only 98.0 min above the mask across all stations
+SYNTH-EQ-A     0        5.8  station_downtime         downtime leaves 114.4 of 123.4 visible min
