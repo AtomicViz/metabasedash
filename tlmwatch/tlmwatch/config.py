@@ -35,7 +35,7 @@ DEFAULT_CONFIG = {
         "zscore": {"enabled": True, "window": 120, "z_low": 5.0, "z_high": 9.0,
                    "min_run": 3, "max_freeze": 360, "z_red": 30.0},
         "flatline": {"enabled": True, "min_run": 8, "eps_sigma": 0.02,
-                     "red_run": 45},
+                     "red_run": 90},
         "staleness": {"enabled": True, "gap_factor": 5, "red_factor": 15},
         "cusum": {"enabled": True, "k": 1.0, "h": 16.0, "cap_factor": 3.0},
     },

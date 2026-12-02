@@ -111,5 +111,5 @@ def test_time_helpers():
     t = f.parse_time("2026-12-01T12:00:00Z")
     assert f.iso(t) == "2026-12-01T12:00:00Z"
     jd, fr = f.jd_split(t)
-    assert jd + fr == pytest.approx(2461011.0, abs=1e-9)
+    assert jd + fr == pytest.approx(2461376.0, abs=1e-9)
     assert f.parse_time("2026-12-01T12:00:00") == t  # naive = UTC

@@ -82,7 +82,7 @@ def cmd_passes(args) -> int:
         ps = [p for p in ps if p.max_elevation_deg >= args.min_el]
     if args.json != "-":
         print(f"PASSES  {frames.iso(start)} -> {frames.iso(end)}  "
-              f"({len(ps)} passes, {len(sats)} satellites, {len(stations)} stations; clip: < starts before / "
+              f"({len(ps)} passes, {len(sats)} satellite(s), {len(stations)} station(s); clip: < starts before / "
               "> ends after window)")
         print(passes_table(ps))
     if args.json:

@@ -7,8 +7,8 @@ Method
 2. Every sign change of f brackets an AOS or LOS; refine it by bisection on
    f with fresh SGP4 calls until the bracket is shorter than ``tol`` (0.1 s).
 3. A coarse grid can step over a short, grazing pass entirely. Wherever the
-   sampled f has a local maximum that is below zero but within a few degrees
-   of it, a golden-section search looks for the true peak; if it clears the
+   sampled f has a local maximum that is below zero but within a margin of
+   it (3 deg per 30 s of step), a golden-section search looks for the true peak; if it clears the
    mask, that pass is recovered and its edges bisected as above.
 4. Maximum elevation is found by golden-section search inside [AOS, LOS].
 """
@@ -110,7 +110,9 @@ def find_passes(
         raise ValueError("end must be after start")
     n = max(2, int(math.ceil((end - start) / step)) + 1)
     times = [min(start + i * step, end) for i in range(n)]
-    margin = math.radians(grazing_margin_deg)
+    # Elevation can change by several degrees between coarse samples near a
+    # high, short pass, so the search margin grows with the step size.
+    margin = math.radians(grazing_margin_deg * max(1.0, step / 30.0))
     out: list[Pass] = []
 
     for sat in sats:

@@ -15,7 +15,7 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .w{max-width:960px;margin:0 auto;padding:16px}h1{font-size:22px;margin:.2em 0}h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:1.6em 0 .5em}
 .meta{color:var(--mu)}.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin:10px 0;break-inside:avoid}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}td{white-space:nowrap}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:12px}
 .b{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:4px;border:1px solid transparent;letter-spacing:.04em}
 .ok{color:var(--okf);background:var(--okb)}.yellow{color:var(--yf);background:var(--yb);border-color:var(--ys)}.red{color:var(--rf);background:var(--rb);border-color:var(--rs)}
 .stale{color:var(--sfx);background:var(--sf2);border:1px dashed var(--mu)}
@@ -45,10 +45,10 @@ def svg_chart(ts, vs, limits, incidents, t0, t1, selected=None, width=900, heigh
     span = max(hi - lo, 1e-9)
     ylo, yhi = lo - 0.08 * span, hi + 0.08 * span
     for k in ("red_low", "yellow_low"):
-        if k in limits and limits[k] >= lo - span:
+        if k in limits and limits[k] >= lo - 0.25 * span:
             ylo = min(ylo, limits[k] - 0.05 * span)
     for k in ("red_high", "yellow_high"):
-        if k in limits and limits[k] <= hi + span:
+        if k in limits and limits[k] <= hi + 0.25 * span:
             yhi = max(yhi, limits[k] + 0.05 * span)
 
     def X(t):
@@ -89,7 +89,7 @@ def svg_chart(ts, vs, limits, incidents, t0, t1, selected=None, width=900, heigh
         col = "var(--rs)" if i["severity"] == "red" else "var(--ys)"
         o.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="%s" opacity="%s"/>'
                  % (x0, T, max(3, x1 - x0), height - T - B, col, "0.32" if i["id"] == selected else "0.16"))
-        o.append('<text x="%.1f" y="%d">%s</text>' % (x0 + 3, T + 10, html.escape(i["id"])))
+        o.append('<text x="%.1f" y="%d">%s</text>' % (x0 + 3, height - B - 5, html.escape(i["id"])))
     # polyline broken at gaps (> 4 intervals)
     segs, cur = [], []
     for k, (t, v) in enumerate(zip(ts, vs)):

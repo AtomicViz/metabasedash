@@ -26,6 +26,12 @@ def _det(detector, severity, start, end, detected_at, score, detail):
 
 # ---------------------------------------------------------------- baseline
 
+def _bin(t, period_s, nbins):
+    """Nearest phase bin, in integer arithmetic (float division put exact
+    multiples of the interval into the wrong bin about half the time)."""
+    return ((int(t) % period_s) * nbins * 2 + period_s) // (2 * period_s) % nbins
+
+
 def orbital_profile(ts, vs, period_s, interval_s):
     """Median value per orbital-phase bin. Returns (profile, nbins).
 
@@ -39,7 +45,7 @@ def orbital_profile(ts, vs, period_s, interval_s):
         return [m] * nbins, nbins
     bins = [[] for _ in range(nbins)]
     for t, v in zip(ts, vs):
-        bins[int((t % period_s) / period_s * nbins) % nbins].append(v)
+        bins[_bin(t, period_s, nbins)].append(v)
     gm = statistics.median(vs)
     prof = [statistics.median(b) if b else gm for b in bins]
     return prof, nbins
@@ -47,8 +53,7 @@ def orbital_profile(ts, vs, period_s, interval_s):
 
 def residuals(ts, vs, period_s, interval_s):
     prof, nbins = orbital_profile(ts, vs, period_s, interval_s)
-    return [v - prof[int((t % period_s) / period_s * nbins) % nbins]
-            for t, v in zip(ts, vs)]
+    return [v - prof[_bin(t, period_s, nbins)] for t, v in zip(ts, vs)]
 
 
 def robust_sigma(xs, floor):
@@ -253,8 +258,8 @@ def detect_cusum(ts, res, p, min_sigma):
     return out
 
 
-def _cusum_det(ts, a, name, cap):
-    return _det("cusum", "red" if a["peak"] >= cap else "yellow", ts[a["i0"]],
+def _cusum_det(ts, a, name, cap):  # CUSUM alone is never red: it says 'shifted', not 'how bad'
+    return _det("cusum", "yellow", ts[a["i0"]],
                 ts[a["last"]], ts[a["det"]], a["peak"],
                 "sustained %s shift of the residual (CUSUM peak %.1f)" % (name, a["peak"]))
 

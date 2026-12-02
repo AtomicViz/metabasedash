@@ -377,7 +377,7 @@ function drawChart() {
   let lo = Infinity, hi = -Infinity;
   for (const p of pts) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
   const span = Math.max(hi - lo, 1e-9);
-  const lim = d.limits || {}, extra = span * 1.0;
+  const lim = d.limits || {}, extra = span * 0.25;
   let ylo = lo - span * 0.08, yhi = hi + span * 0.08;
   for (const k of ["red_low", "yellow_low"]) if (k in lim && lim[k] >= lo - extra) ylo = Math.min(ylo, lim[k] - span * 0.05);
   for (const k of ["red_high", "yellow_high"]) if (k in lim && lim[k] <= hi + extra) yhi = Math.max(yhi, lim[k] + span * 0.05);
@@ -422,7 +422,7 @@ function drawChart() {
     const sel = STATE.selInc === i.id;
     h += '<rect x="' + x0 + '" y="' + T + '" width="' + w + '" height="' + (H - T - B) + '" fill="' + col + '" opacity="' + (sel ? 0.30 : 0.18) + '"/>' +
       '<line x1="' + x0 + '" x2="' + x0 + '" y1="' + T + '" y2="' + (H - B) + '" stroke="' + col + '" stroke-width="1.5"/>' +
-      '<text x="' + (x0 + 3) + '" y="' + (T + 11) + '">' + esc(i.id + " " + i.kind) + '</text>';
+      '<text x="' + (x0 + 3) + '" y="' + (H - B - 5) + '">' + esc(i.id + " " + i.kind) + '</text>';
   }
   // line, broken at data gaps
   const gaps = d.gaps || [];

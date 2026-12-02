@@ -94,7 +94,7 @@ def _plan_faults(rng, n_per_type, n_samples, series):
         "stuck": (60, 180), "drift": (120, 240), "step": (90, 200),
         "spike": (1, 2), "dropout": (20, 90),
     }
-    lo_edge, hi_edge = 360, n_samples - 90
+    lo_edge, hi_edge = min(360, n_samples // 4), n_samples - 90
     for ftype in FAULT_TYPES:
         placed = 0
         tries = 0
@@ -102,6 +102,8 @@ def _plan_faults(rng, n_per_type, n_samples, series):
             tries += 1
             sc, ch = rng.choice(series)
             d = rng.randint(*dur[ftype])
+            if hi_edge - d < lo_edge:
+                continue
             s = rng.randint(lo_edge, hi_edge - d)
             e = s + d
             if any(s < b + 180 and e > a - 180 for a, b in taken.get((sc, ch), [])):
@@ -151,6 +153,13 @@ def generate(seed=7, hours=72, per_type=6, messiness=0.002, n_spacecraft=6):
     scs = SPACECRAFT[:n_spacecraft]
     series = [(sc, ch) for sc in scs for ch in CHANNELS]
     faults = _plan_faults(rng, per_type, n, series)
+    # Two faults still in progress when the data ends (what an operator sees at
+    # shift change): a step on one channel and a dropout on another.
+    if per_type > 0:
+        for ftype, (sc, ch), back in (("step", rng.choice(series), 45),
+                                      ("dropout", rng.choice(series), 40)):
+            if not any((f["sc"], f["ch"]) == (sc, ch) and f["i1"] > n - 400 for f in faults):
+                faults.append({"type": ftype, "sc": sc, "ch": ch, "i0": n - back, "i1": n})
     by_series = {}
     for f in faults:
         by_series.setdefault((f["sc"], f["ch"]), []).append(f)

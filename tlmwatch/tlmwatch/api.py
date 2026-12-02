@@ -86,12 +86,14 @@ def fleet(con, cfg):
             ts, v = last[(sc, ch)]
             cc = channel_cfg(cfg, ch)
             states = [limit_state(v, cc.get("limits", {}))]
-            if now - ts > cfg["detectors"]["staleness"]["gap_factor"] * interval:
-                states.append("stale")
             incs = [i for i in active if i["sc"] == sc and i["ch"] == ch]
             states += [i["severity"] for i in incs]
+            status = _max_state(states)
+            # no recent data overrides everything: the last value is not current
+            if now - ts > cfg["detectors"]["staleness"]["gap_factor"] * interval:
+                status = "stale"
             chans.append({"ch": ch, "unit": cc.get("unit", ""), "last_ts": ts, "value": v,
-                          "status": _max_state(states), "incidents": [i["id"] for i in incs]})
+                          "status": status, "incidents": [i["id"] for i in incs]})
         out.append({"sc": sc, "status": _max_state([c["status"] for c in chans]),
                     "channels": chans})
     return {"now": now, "active_window_s": ACTIVE_WINDOW_S, "spacecraft": out}
