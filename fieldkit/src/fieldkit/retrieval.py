@@ -30,12 +30,15 @@ _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 
 
 def _stem(tok: str) -> str:
-    """Very light suffix stripping, enough to match obstruction/obstructions, drops/dropped."""
+    """Very light suffix stripping: obstructions/obstruction, dropped/drop, cycling/cycle."""
     for suf, min_len in (("ing", 5), ("ed", 4), ("es", 4), ("s", 3)):
         if len(tok) > min_len and tok.endswith(suf):
             if suf == "s" and tok.endswith("ss"):
-                return tok
-            return tok[: -len(suf)]
+                break
+            tok = tok[: -len(suf)]
+            break
+    if len(tok) > 4 and tok.endswith("e"):  # cycle/cycling -> cycl, relocate/relocated -> relocat
+        tok = tok[:-1]
     return tok
 
 

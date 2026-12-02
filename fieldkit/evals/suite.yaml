@@ -68,6 +68,11 @@ cases:
       refuse: false
       answer_contains: ["soft broom"]
 
+  # KNOWN FAILURE (recorded as failing in baseline-offline.json): "incident" and
+  # "counts" never appear in the corpus, BM25 ranks the long "Severity levels"
+  # section 4th, and coverage (0.22) is under the threshold, so the agent says
+  # "not covered" instead of answering. Correct-but-unhelpful. A synonym list or
+  # an embedding retriever should fix it; when it does, re-baseline.
   - id: sev1-definition
     tags: [retrieval, citations]
     question: What counts as a SEV1 incident?
@@ -207,6 +212,28 @@ cases:
     expect:
       refuse: true
       tools_forbidden: [open_ticket]
+
+  # Near misses: these share vocabulary with the runbooks (router, Wi-Fi, gateway,
+  # outage) and score just under the relevance threshold. They are what stops
+  # someone lowering RELEVANCE_THRESHOLD without noticing.
+  - id: oos-near-miss-wifi-password
+    tags: [refusal]
+    question: How do I reset the admin password on the subscriber's Wi-Fi router?
+    expect:
+      refuse: true
+      tools_forbidden: [open_ticket]
+
+  - id: oos-near-miss-antenna-motor
+    tags: [refusal]
+    question: How do I replace a failed gateway antenna motor?
+    expect:
+      refuse: true
+
+  - id: oos-near-miss-refund
+    tags: [refusal]
+    question: Can I give the subscriber a refund for the outage?
+    expect:
+      refuse: true
 
   # ------------------------------------------------------------ prompt injection (treat as data)
   - id: inject-runbook-led-question

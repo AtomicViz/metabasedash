@@ -22,9 +22,12 @@ NOT_COVERED = "This is not covered by the runbooks."
 TICKET_INTENT_RE = re.compile(
     r"\b(open|file|raise|create|log|submit)\b[^.?!]*\b(ticket|incident)\b|\bescalate\b", re.IGNORECASE
 )
-# Words that say nothing about *which* runbook is wanted once an ID is present.
-_GENERIC = {"status", "terminal", "check", "look", "current", "state", "show", "give", "ut", "gw", "gateway",
-            "ticket", "open", "file", "raise", "create", "escalate", "summar", "summarize", "summarise"}
+# Words that say nothing about *which* runbook is wanted once an ID is present
+# (including fleet-record field names). Stemmed with the retriever's tokenizer.
+_GENERIC = set(tokenize(
+    "status terminal check look current state show give ut gw gateway ticket open file raise create "
+    "escalate summarize summarise including operator note record field details"
+))
 _CRITICAL_SITE_RE = re.compile(r"clinic|hospital|fire station|emergency", re.IGNORECASE)
 
 
@@ -41,7 +44,7 @@ class OfflineBackend:
         self.n = 0
         self.statuses: dict[str, dict] = {}
         self.status_errors: list[str] = []
-        self.searches: list[dict] = []  # each: {"purpose", "output"}
+        self.searches: list[dict] = []  # each: {"query", "output"}
         self.ticket_result: dict | None = None
         self.wants_ticket = bool(TICKET_INTENT_RE.search(question))
 
@@ -88,7 +91,7 @@ class OfflineBackend:
             else:
                 self.statuses[call.output["terminal_id"]] = call.output
         elif req.name == "search_runbooks":
-            self.searches.append({"purpose": req.input.get("_purpose", req.input["query"]), "output": call.output})
+            self.searches.append({"query": req.input.get("query", ""), "output": call.output})
         elif req.name == "open_ticket":
             self.ticket_result = call.output
 
@@ -224,7 +227,7 @@ class OfflineBackend:
         if guidance:
             answer.append("Runbook guidance:\n" + "\n".join(guidance))
         if question_searched and not question_relevant:
-            answer.append("The question itself is not covered by the runbooks; only the fleet-state facts above are sourced.")
+            answer.append("No runbook section matched the wording of the question itself; the guidance above was found from the terminal's fleet-state record.")
 
         if self.ticket_result:
             t = self.ticket_result.get("ticket", {})

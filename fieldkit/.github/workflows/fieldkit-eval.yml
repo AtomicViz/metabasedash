@@ -1,0 +1,58 @@
+# Example CI gate for fieldkit. Not wired up: GitHub only runs workflows from
+# the repository root's .github/workflows/. Copy this file there to use it.
+name: fieldkit eval gate
+
+on:
+  pull_request:
+    paths: ["fieldkit/**"]
+  push:
+    branches: [main]
+    paths: ["fieldkit/**"]
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fieldkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      # Exits 1 if any case that passed in evals/baseline-offline.json fails,
+      # a new case fails, or a summary metric drops.
+      - run: fieldkit eval --report eval-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fieldkit-eval-report
+          path: fieldkit/eval-report.json
+
+  # Live model run. Costs money and is non-deterministic, so it is informational
+  # until a Claude baseline has been recorded (see HANDOFF.md).
+  claude:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    defaults:
+      run:
+        working-directory: fieldkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[claude,dev]"
+      - run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "ANTHROPIC_API_KEY not set; skipping live eval"; exit 0; fi
+          fieldkit eval --backend claude --report claude-eval-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fieldkit-claude-eval-report
+          path: fieldkit/claude-eval-report.json
+          if-no-files-found: ignore

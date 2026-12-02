@@ -1,0 +1,6 @@
+eval-report.json
+claude-eval-report.json
+fieldkit_tickets.jsonl
+*.egg-info/
+__pycache__/
+.pytest_cache/
