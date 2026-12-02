@@ -1,0 +1,2115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groundpass Contact Plan</title><style>
+:root{color-scheme:light;--bg:#ffffff;--surface:#f7f7f5;--text:#191919;--text2:#666666;--grid:#e4e4e0;
+--pass:#c9c9c4;--down:#999999;--border:#dcdcd6;--bad:#b3261e;--good:#1e7d32;--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;--s7:#ec4647;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141414;
+--surface:#1d1d1d;--text:#efefef;--text2:#9c9c9c;--grid:#2c2c2c;--pass:#4a4a4a;--down:#777777;
+--border:#333333;--bad:#f28b82;--good:#81c995;--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--s6:#9887ef;--s7:#eb6263;}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141414;--surface:#1d1d1d;--text:#efefef;--text2:#9c9c9c;
+--grid:#2c2c2c;--pass:#4a4a4a;--down:#777777;--border:#333333;--bad:#f28b82;--good:#81c995;--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--s6:#9887ef;--s7:#eb6263;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:28px 0 8px}
+.sub{color:var(--text2);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto}
+svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{fill:var(--text2);font-size:11px}
+svg .lbl{fill:var(--text);font-size:12px}
+svg .barlbl{fill:#fff;font-size:10px;pointer-events:none}
+.grid{stroke:var(--grid);stroke-width:1}
+.pass{fill:none;stroke:var(--pass);stroke-width:1}
+.passfill{fill:var(--pass);opacity:.55}
+.down{fill:url(#hatch);stroke:var(--down);stroke-width:1}
+.bar{stroke:var(--surface);stroke-width:2}
+.bar:hover,.passfill:hover{opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none;color:var(--text2);font-size:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.wrap{white-space:normal}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good)}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--border);
+border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;white-space:pre;z-index:9}
+</style></head>
+<body><main>
+<h1>groundpass contact plan</h1>
+<p class="sub">2026-12-01T12:00:00Z to 2026-12-02T12:00:00Z &middot; 107 contacts &middot; min contact 3 min &middot; setup gap 5 min &middot; <span class=good>constraint check passed</span></p>
+<h2>By antenna</h2>
+<div class="card"><svg viewBox="0 0 1160 214" role="img" aria-label="Contacts by antenna">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--down)" stroke-width="2"/></pattern></defs>
+<line class="grid" x1="130.0" y1="20" x2="130.0" y2="206"/>
+<text x="130.0" y="16" text-anchor="middle">12:00</text>
+<line class="grid" x1="213.8" y1="20" x2="213.8" y2="206"/>
+<text x="213.8" y="16" text-anchor="middle">14:00</text>
+<line class="grid" x1="297.7" y1="20" x2="297.7" y2="206"/>
+<text x="297.7" y="16" text-anchor="middle">16:00</text>
+<line class="grid" x1="381.5" y1="20" x2="381.5" y2="206"/>
+<text x="381.5" y="16" text-anchor="middle">18:00</text>
+<line class="grid" x1="465.3" y1="20" x2="465.3" y2="206"/>
+<text x="465.3" y="16" text-anchor="middle">20:00</text>
+<line class="grid" x1="549.2" y1="20" x2="549.2" y2="206"/>
+<text x="549.2" y="16" text-anchor="middle">22:00</text>
+<line class="grid" x1="633.0" y1="20" x2="633.0" y2="206"/>
+<text x="633.0" y="16" text-anchor="middle">02 Dec</text>
+<line class="grid" x1="716.8" y1="20" x2="716.8" y2="206"/>
+<text x="716.8" y="16" text-anchor="middle">02:00</text>
+<line class="grid" x1="800.7" y1="20" x2="800.7" y2="206"/>
+<text x="800.7" y="16" text-anchor="middle">04:00</text>
+<line class="grid" x1="884.5" y1="20" x2="884.5" y2="206"/>
+<text x="884.5" y="16" text-anchor="middle">06:00</text>
+<line class="grid" x1="968.3" y1="20" x2="968.3" y2="206"/>
+<text x="968.3" y="16" text-anchor="middle">08:00</text>
+<line class="grid" x1="1052.2" y1="20" x2="1052.2" y2="206"/>
+<text x="1052.2" y="16" text-anchor="middle">10:00</text>
+<line class="grid" x1="1136.0" y1="20" x2="1136.0" y2="206"/>
+<text x="1136.0" y="16" text-anchor="middle">12:00</text>
+<line class="grid" x1="130" y1="56.0" x2="1136" y2="56.0"/>
+<text class="lbl" x="122" y="45.0" text-anchor="end">GS-NORTH/A1</text>
+<rect class="pass" x="130.0" y="34.0" width="4.4" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T12:00:00Z to 2026-12-01T12:06:18Z
+max el 27.4 deg"/>
+<rect class="pass" x="171.4" y="34.0" width="5.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T12:59:14Z to 2026-12-01T13:06:36Z
+max el 16.2 deg"/>
+<rect class="pass" x="185.5" y="34.0" width="8.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T13:19:28Z to 2026-12-01T13:32:07Z
+max el 76.9 deg"/>
+<rect class="pass" x="194.4" y="34.0" width="4.8" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T13:32:10Z to 2026-12-01T13:39:03Z
+max el 13.1 deg"/>
+<rect class="pass" x="237.0" y="34.0" width="3.7" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T14:33:11Z to 2026-12-01T14:38:27Z
+max el 9.3 deg"/>
+<rect class="pass" x="257.1" y="34.0" width="8.7" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T15:01:55Z to 2026-12-01T15:14:18Z
+max el 55.7 deg"/>
+<rect class="pass" x="260.1" y="34.0" width="3.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T15:06:11Z to 2026-12-01T15:11:44Z
+max el 9.6 deg"/>
+<rect class="pass" x="265.9" y="34.0" width="2.1" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T15:14:28Z to 2026-12-01T15:17:32Z
+max el 6.0 deg"/>
+<rect class="pass" x="301.8" y="34.0" width="3.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T16:05:54Z to 2026-12-01T16:11:06Z
+max el 9.2 deg"/>
+<rect class="pass" x="324.9" y="34.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T16:38:58Z to 2026-12-01T16:45:37Z
+max el 12.3 deg"/>
+<rect class="pass" x="328.7" y="34.0" width="7.3" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T16:44:24Z to 2026-12-01T16:54:49Z
+max el 21.3 deg"/>
+<rect class="pass" x="330.8" y="34.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T16:47:25Z to 2026-12-01T16:56:17Z
+max el 19.3 deg"/>
+<rect class="pass" x="355.3" y="34.0" width="2.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T17:22:26Z to 2026-12-01T17:25:53Z
+max el 6.4 deg"/>
+<rect class="pass" x="366.0" y="34.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T17:37:45Z to 2026-12-01T17:45:01Z
+max el 15.6 deg"/>
+<rect class="pass" x="389.6" y="34.0" width="6.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T18:11:39Z to 2026-12-01T18:20:20Z
+max el 24.6 deg"/>
+<rect class="pass" x="397.7" y="34.0" width="7.6" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T18:23:14Z to 2026-12-01T18:34:03Z
+max el 65.3 deg"/>
+<rect class="pass" x="402.1" y="34.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T18:29:28Z to 2026-12-01T18:30:41Z
+max el 5.1 deg"/>
+<rect class="pass" x="422.7" y="34.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T18:58:54Z to 2026-12-01T19:05:29Z
+max el 11.3 deg"/>
+<rect class="pass" x="427.3" y="34.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T19:05:30Z to 2026-12-01T19:06:22Z
+max el 5.1 deg"/>
+<rect class="pass" x="430.6" y="34.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T19:10:15Z to 2026-12-01T19:19:20Z
+max el 39.2 deg"/>
+<rect class="pass" x="455.2" y="34.0" width="6.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T19:45:26Z to 2026-12-01T19:55:17Z
+max el 77.2 deg"/>
+<rect class="pass" x="466.2" y="34.0" width="7.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T20:01:16Z to 2026-12-01T20:11:37Z
+max el 34.5 deg"/>
+<rect class="pass" x="491.3" y="34.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T20:37:07Z to 2026-12-01T20:43:37Z
+max el 11.1 deg"/>
+<rect class="pass" x="492.3" y="34.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T20:38:33Z to 2026-12-01T20:47:24Z
+max el 21.5 deg"/>
+<rect class="pass" x="496.3" y="34.0" width="6.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T20:44:16Z to 2026-12-01T20:53:38Z
+max el 51.9 deg"/>
+<rect class="pass" x="522.0" y="34.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T21:21:02Z to 2026-12-01T21:30:03Z
+max el 27.0 deg"/>
+<rect class="pass" x="536.2" y="34.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T21:41:30Z to 2026-12-01T21:49:02Z
+max el 12.5 deg"/>
+<rect class="pass" x="558.9" y="34.0" width="7.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T22:13:52Z to 2026-12-01T22:24:07Z
+max el 79.8 deg"/>
+<rect class="pass" x="561.0" y="34.0" width="1.9" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T22:16:59Z to 2026-12-01T22:19:45Z
+max el 5.9 deg"/>
+<rect class="pass" x="563.5" y="34.0" width="4.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T22:20:30Z to 2026-12-01T22:27:29Z
+max el 13.6 deg"/>
+<rect class="pass" x="590.9" y="34.0" width="2.8" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T22:59:42Z to 2026-12-01T23:03:43Z
+max el 7.0 deg"/>
+<rect class="pass" x="608.0" y="34.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T23:24:10Z to 2026-12-01T23:25:53Z
+max el 5.3 deg"/>
+<rect class="pass" x="625.6" y="34.0" width="6.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T23:49:25Z to 2026-12-01T23:58:51Z
+max el 31.5 deg"/>
+<rect class="pass" x="692.2" y="34.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T01:24:47Z to 2026-12-02T01:32:20Z
+max el 14.9 deg"/>
+<rect class="pass" x="746.3" y="34.0" width="4.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T02:42:14Z to 2026-12-02T02:48:17Z
+max el 9.2 deg"/>
+<rect class="pass" x="758.4" y="34.0" width="4.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T02:59:26Z to 2026-12-02T03:05:39Z
+max el 10.6 deg"/>
+<rect class="pass" x="814.4" y="34.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T04:19:36Z to 2026-12-02T04:29:15Z
+max el 23.9 deg"/>
+<rect class="pass" x="823.7" y="34.0" width="4.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T04:32:56Z to 2026-12-02T04:40:00Z
+max el 13.1 deg"/>
+<rect class="pass" x="854.1" y="34.0" width="2.7" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T05:16:27Z to 2026-12-02T05:20:15Z
+max el 6.7 deg"/>
+<rect class="pass" x="879.6" y="34.0" width="5.6" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T05:53:02Z to 2026-12-02T06:01:03Z
+max el 12.1 deg"/>
+<rect class="pass" x="882.5" y="34.0" width="7.6" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T05:57:07Z to 2026-12-02T06:08:01Z
+max el 81.0 deg"/>
+<rect class="pass" x="888.9" y="34.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T06:06:15Z to 2026-12-02T06:15:16Z
+max el 25.0 deg"/>
+<rect class="pass" x="921.6" y="34.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T06:53:05Z to 2026-12-02T06:59:43Z
+max el 11.5 deg"/>
+<rect class="pass" x="934.3" y="34.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T07:11:17Z to 2026-12-02T07:12:28Z
+max el 5.2 deg"/>
+<rect class="pass" x="948.9" y="34.0" width="8.2" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T07:32:11Z to 2026-12-02T07:43:56Z
+max el 35.3 deg"/>
+<rect class="pass" x="950.7" y="34.0" width="6.8" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T07:34:47Z to 2026-12-02T07:44:35Z
+max el 28.0 deg"/>
+<rect class="pass" x="954.8" y="34.0" width="7.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T07:40:36Z to 2026-12-02T07:50:47Z
+max el 74.3 deg"/>
+<rect class="pass" x="971.0" y="34.0" width="4.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T08:03:47Z to 2026-12-02T08:09:44Z
+max el 10.4 deg"/>
+<rect class="pass" x="990.3" y="34.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T08:31:22Z to 2026-12-02T08:37:47Z
+max el 10.9 deg"/>
+<rect class="pass" x="999.0" y="34.0" width="6.0" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T08:43:53Z to 2026-12-02T08:52:30Z
+max el 22.1 deg"/>
+<rect class="pass" x="1019.3" y="34.0" width="4.1" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T09:12:56Z to 2026-12-02T09:18:45Z
+max el 9.2 deg"/>
+<rect class="pass" x="1019.8" y="34.0" width="8.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T09:13:42Z to 2026-12-02T09:26:19Z
+max el 82.0 deg"/>
+<rect class="pass" x="1021.9" y="34.0" width="6.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T09:16:44Z to 2026-12-02T09:26:13Z
+max el 29.4 deg"/>
+<rect class="pass" x="1036.4" y="34.0" width="6.4" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T09:37:24Z to 2026-12-02T09:46:34Z
+max el 39.2 deg"/>
+<rect class="pass" x="1060.2" y="34.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T10:11:28Z to 2026-12-02T10:13:39Z
+max el 5.5 deg"/>
+<rect class="pass" x="1065.2" y="34.0" width="6.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T10:18:36Z to 2026-12-02T10:28:29Z
+max el 85.8 deg"/>
+<rect class="pass" x="1091.1" y="34.0" width="3.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T10:55:44Z to 2026-12-02T11:00:44Z
+max el 8.0 deg"/>
+<rect class="pass" x="1091.5" y="34.0" width="8.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T10:56:20Z to 2026-12-02T11:08:56Z
+max el 65.4 deg"/>
+<rect class="pass" x="1102.2" y="34.0" width="6.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T11:11:39Z to 2026-12-02T11:20:57Z
+max el 49.9 deg"/>
+<rect class="pass" x="1131.5" y="34.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T11:53:32Z to 2026-12-02T12:00:00Z
+max el 28.5 deg"/>
+<rect class="bar" x="130.0" y="31.0" width="4.4" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T12:00:00Z to 2026-12-01T12:06:18Z
+6.3 min, pass max el 27.4 deg"/>
+<rect class="bar" x="171.4" y="31.0" width="5.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T12:59:15Z to 2026-12-01T13:06:36Z
+7.3 min, pass max el 16.2 deg"/>
+<rect class="bar" x="194.4" y="31.0" width="4.8" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T13:32:11Z to 2026-12-01T13:39:03Z
+6.9 min, pass max el 13.1 deg"/>
+<rect class="bar" x="237.0" y="31.0" width="3.7" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T14:33:12Z to 2026-12-01T14:38:27Z
+5.2 min, pass max el 9.3 deg"/>
+<rect class="bar" x="257.1" y="31.0" width="8.6" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A1
+2026-12-01T15:01:56Z to 2026-12-01T15:14:18Z
+12.4 min, pass max el 55.7 deg"/>
+<rect class="bar" x="301.8" y="31.0" width="3.6" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T16:05:55Z to 2026-12-01T16:11:06Z
+5.2 min, pass max el 9.2 deg"/>
+<rect class="bar" x="324.9" y="31.0" width="4.6" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T16:38:59Z to 2026-12-01T16:45:37Z
+6.6 min, pass max el 12.3 deg"/>
+<rect class="bar" x="366.0" y="31.0" width="5.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T17:37:46Z to 2026-12-01T17:45:01Z
+7.2 min, pass max el 15.6 deg"/>
+<rect class="bar" x="389.7" y="31.0" width="6.1" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T18:11:40Z to 2026-12-01T18:20:20Z
+8.7 min, pass max el 24.6 deg"/>
+<rect class="bar" x="430.6" y="31.0" width="6.3" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T19:10:16Z to 2026-12-01T19:19:20Z
+9.1 min, pass max el 39.2 deg"/>
+<rect class="bar" x="455.2" y="31.0" width="6.9" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T19:45:27Z to 2026-12-01T19:55:17Z
+9.8 min, pass max el 77.2 deg"/>
+<rect class="bar" x="466.2" y="31.0" width="7.2" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A1
+2026-12-01T20:01:17Z to 2026-12-01T20:11:37Z
+10.3 min, pass max el 34.5 deg"/>
+<rect class="bar" x="496.3" y="31.0" width="6.5" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T20:44:17Z to 2026-12-01T20:53:38Z
+9.3 min, pass max el 51.9 deg"/>
+<rect class="bar" x="522.0" y="31.0" width="6.3" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T21:21:03Z to 2026-12-01T21:30:03Z
+9.0 min, pass max el 27.0 deg"/>
+<rect class="bar" x="563.5" y="31.0" width="4.9" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T22:20:31Z to 2026-12-01T22:27:29Z
+7.0 min, pass max el 13.6 deg"/>
+<rect class="bar" x="625.6" y="31.0" width="6.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-01T23:49:26Z to 2026-12-01T23:58:51Z
+9.4 min, pass max el 31.5 deg"/>
+<rect class="bar" x="692.3" y="31.0" width="5.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-02T01:24:53Z to 2026-12-02T01:32:14Z
+7.3 min, pass max el 14.9 deg"/>
+<rect class="bar" x="814.4" y="31.0" width="6.7" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A1
+2026-12-02T04:19:37Z to 2026-12-02T04:29:15Z
+9.6 min, pass max el 23.9 deg"/>
+<rect class="bar" x="882.5" y="31.0" width="7.6" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A1
+2026-12-02T05:57:08Z to 2026-12-02T06:08:01Z
+10.9 min, pass max el 81.0 deg"/>
+<rect class="bar" x="921.6" y="31.0" width="4.6" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-NORTH/A1
+2026-12-02T06:53:06Z to 2026-12-02T06:59:43Z
+6.6 min, pass max el 11.5 deg"/>
+<rect class="bar" x="954.8" y="31.0" width="7.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-02T07:40:37Z to 2026-12-02T07:50:47Z
+10.2 min, pass max el 74.3 deg"/>
+<rect class="bar" x="971.0" y="31.0" width="4.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-02T08:03:48Z to 2026-12-02T08:09:44Z
+5.9 min, pass max el 10.4 deg"/>
+<rect class="bar" x="999.0" y="31.0" width="6.0" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-02T08:43:54Z to 2026-12-02T08:52:30Z
+8.6 min, pass max el 22.1 deg"/>
+<rect class="bar" x="1022.0" y="31.0" width="6.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-02T09:16:45Z to 2026-12-02T09:26:13Z
+9.5 min, pass max el 29.4 deg"/>
+<rect class="bar" x="1036.4" y="31.0" width="6.4" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-02T09:37:25Z to 2026-12-02T09:46:34Z
+9.2 min, pass max el 39.2 deg"/>
+<rect class="bar" x="1065.2" y="31.0" width="6.9" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-02T10:18:37Z to 2026-12-02T10:28:29Z
+9.9 min, pass max el 85.8 deg"/>
+<rect class="bar" x="1102.2" y="31.0" width="6.5" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-02T11:11:40Z to 2026-12-02T11:20:57Z
+9.3 min, pass max el 49.9 deg"/>
+<rect class="bar" x="1131.5" y="31.0" width="4.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-02T11:53:33Z to 2026-12-02T12:00:00Z
+6.5 min, pass max el 28.5 deg"/>
+<line class="grid" x1="130" y1="86.0" x2="1136" y2="86.0"/>
+<text class="lbl" x="122" y="75.0" text-anchor="end">GS-NORTH/A2</text>
+<rect class="pass" x="130.0" y="64.0" width="4.4" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T12:00:00Z to 2026-12-01T12:06:18Z
+max el 27.4 deg"/>
+<rect class="pass" x="171.4" y="64.0" width="5.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T12:59:14Z to 2026-12-01T13:06:36Z
+max el 16.2 deg"/>
+<rect class="pass" x="185.5" y="64.0" width="8.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T13:19:28Z to 2026-12-01T13:32:07Z
+max el 76.9 deg"/>
+<rect class="pass" x="194.4" y="64.0" width="4.8" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T13:32:10Z to 2026-12-01T13:39:03Z
+max el 13.1 deg"/>
+<rect class="pass" x="237.0" y="64.0" width="3.7" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T14:33:11Z to 2026-12-01T14:38:27Z
+max el 9.3 deg"/>
+<rect class="pass" x="257.1" y="64.0" width="8.7" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T15:01:55Z to 2026-12-01T15:14:18Z
+max el 55.7 deg"/>
+<rect class="pass" x="260.1" y="64.0" width="3.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T15:06:11Z to 2026-12-01T15:11:44Z
+max el 9.6 deg"/>
+<rect class="pass" x="265.9" y="64.0" width="2.1" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T15:14:28Z to 2026-12-01T15:17:32Z
+max el 6.0 deg"/>
+<rect class="pass" x="301.8" y="64.0" width="3.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T16:05:54Z to 2026-12-01T16:11:06Z
+max el 9.2 deg"/>
+<rect class="pass" x="324.9" y="64.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T16:38:58Z to 2026-12-01T16:45:37Z
+max el 12.3 deg"/>
+<rect class="pass" x="328.7" y="64.0" width="7.3" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T16:44:24Z to 2026-12-01T16:54:49Z
+max el 21.3 deg"/>
+<rect class="pass" x="330.8" y="64.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T16:47:25Z to 2026-12-01T16:56:17Z
+max el 19.3 deg"/>
+<rect class="pass" x="355.3" y="64.0" width="2.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T17:22:26Z to 2026-12-01T17:25:53Z
+max el 6.4 deg"/>
+<rect class="pass" x="366.0" y="64.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T17:37:45Z to 2026-12-01T17:45:01Z
+max el 15.6 deg"/>
+<rect class="pass" x="389.6" y="64.0" width="6.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T18:11:39Z to 2026-12-01T18:20:20Z
+max el 24.6 deg"/>
+<rect class="pass" x="397.7" y="64.0" width="7.6" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T18:23:14Z to 2026-12-01T18:34:03Z
+max el 65.3 deg"/>
+<rect class="pass" x="402.1" y="64.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T18:29:28Z to 2026-12-01T18:30:41Z
+max el 5.1 deg"/>
+<rect class="pass" x="422.7" y="64.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T18:58:54Z to 2026-12-01T19:05:29Z
+max el 11.3 deg"/>
+<rect class="pass" x="427.3" y="64.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T19:05:30Z to 2026-12-01T19:06:22Z
+max el 5.1 deg"/>
+<rect class="pass" x="430.6" y="64.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T19:10:15Z to 2026-12-01T19:19:20Z
+max el 39.2 deg"/>
+<rect class="pass" x="455.2" y="64.0" width="6.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T19:45:26Z to 2026-12-01T19:55:17Z
+max el 77.2 deg"/>
+<rect class="pass" x="466.2" y="64.0" width="7.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T20:01:16Z to 2026-12-01T20:11:37Z
+max el 34.5 deg"/>
+<rect class="pass" x="491.3" y="64.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T20:37:07Z to 2026-12-01T20:43:37Z
+max el 11.1 deg"/>
+<rect class="pass" x="492.3" y="64.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T20:38:33Z to 2026-12-01T20:47:24Z
+max el 21.5 deg"/>
+<rect class="pass" x="496.3" y="64.0" width="6.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T20:44:16Z to 2026-12-01T20:53:38Z
+max el 51.9 deg"/>
+<rect class="pass" x="522.0" y="64.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T21:21:02Z to 2026-12-01T21:30:03Z
+max el 27.0 deg"/>
+<rect class="pass" x="536.2" y="64.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T21:41:30Z to 2026-12-01T21:49:02Z
+max el 12.5 deg"/>
+<rect class="pass" x="558.9" y="64.0" width="7.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T22:13:52Z to 2026-12-01T22:24:07Z
+max el 79.8 deg"/>
+<rect class="pass" x="561.0" y="64.0" width="1.9" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T22:16:59Z to 2026-12-01T22:19:45Z
+max el 5.9 deg"/>
+<rect class="pass" x="563.5" y="64.0" width="4.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T22:20:30Z to 2026-12-01T22:27:29Z
+max el 13.6 deg"/>
+<rect class="pass" x="590.9" y="64.0" width="2.8" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T22:59:42Z to 2026-12-01T23:03:43Z
+max el 7.0 deg"/>
+<rect class="pass" x="608.0" y="64.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T23:24:10Z to 2026-12-01T23:25:53Z
+max el 5.3 deg"/>
+<rect class="pass" x="625.6" y="64.0" width="6.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T23:49:25Z to 2026-12-01T23:58:51Z
+max el 31.5 deg"/>
+<rect class="pass" x="692.2" y="64.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T01:24:47Z to 2026-12-02T01:32:20Z
+max el 14.9 deg"/>
+<rect class="pass" x="746.3" y="64.0" width="4.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T02:42:14Z to 2026-12-02T02:48:17Z
+max el 9.2 deg"/>
+<rect class="pass" x="758.4" y="64.0" width="4.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T02:59:26Z to 2026-12-02T03:05:39Z
+max el 10.6 deg"/>
+<rect class="pass" x="814.4" y="64.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T04:19:36Z to 2026-12-02T04:29:15Z
+max el 23.9 deg"/>
+<rect class="pass" x="823.7" y="64.0" width="4.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T04:32:56Z to 2026-12-02T04:40:00Z
+max el 13.1 deg"/>
+<rect class="pass" x="854.1" y="64.0" width="2.7" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T05:16:27Z to 2026-12-02T05:20:15Z
+max el 6.7 deg"/>
+<rect class="pass" x="879.6" y="64.0" width="5.6" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T05:53:02Z to 2026-12-02T06:01:03Z
+max el 12.1 deg"/>
+<rect class="pass" x="882.5" y="64.0" width="7.6" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T05:57:07Z to 2026-12-02T06:08:01Z
+max el 81.0 deg"/>
+<rect class="pass" x="888.9" y="64.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T06:06:15Z to 2026-12-02T06:15:16Z
+max el 25.0 deg"/>
+<rect class="pass" x="921.6" y="64.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T06:53:05Z to 2026-12-02T06:59:43Z
+max el 11.5 deg"/>
+<rect class="pass" x="934.3" y="64.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T07:11:17Z to 2026-12-02T07:12:28Z
+max el 5.2 deg"/>
+<rect class="pass" x="948.9" y="64.0" width="8.2" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T07:32:11Z to 2026-12-02T07:43:56Z
+max el 35.3 deg"/>
+<rect class="pass" x="950.7" y="64.0" width="6.8" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T07:34:47Z to 2026-12-02T07:44:35Z
+max el 28.0 deg"/>
+<rect class="pass" x="954.8" y="64.0" width="7.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T07:40:36Z to 2026-12-02T07:50:47Z
+max el 74.3 deg"/>
+<rect class="pass" x="971.0" y="64.0" width="4.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T08:03:47Z to 2026-12-02T08:09:44Z
+max el 10.4 deg"/>
+<rect class="pass" x="990.3" y="64.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T08:31:22Z to 2026-12-02T08:37:47Z
+max el 10.9 deg"/>
+<rect class="pass" x="999.0" y="64.0" width="6.0" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T08:43:53Z to 2026-12-02T08:52:30Z
+max el 22.1 deg"/>
+<rect class="pass" x="1019.3" y="64.0" width="4.1" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T09:12:56Z to 2026-12-02T09:18:45Z
+max el 9.2 deg"/>
+<rect class="pass" x="1019.8" y="64.0" width="8.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T09:13:42Z to 2026-12-02T09:26:19Z
+max el 82.0 deg"/>
+<rect class="pass" x="1021.9" y="64.0" width="6.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T09:16:44Z to 2026-12-02T09:26:13Z
+max el 29.4 deg"/>
+<rect class="pass" x="1036.4" y="64.0" width="6.4" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T09:37:24Z to 2026-12-02T09:46:34Z
+max el 39.2 deg"/>
+<rect class="pass" x="1060.2" y="64.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T10:11:28Z to 2026-12-02T10:13:39Z
+max el 5.5 deg"/>
+<rect class="pass" x="1065.2" y="64.0" width="6.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T10:18:36Z to 2026-12-02T10:28:29Z
+max el 85.8 deg"/>
+<rect class="pass" x="1091.1" y="64.0" width="3.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T10:55:44Z to 2026-12-02T11:00:44Z
+max el 8.0 deg"/>
+<rect class="pass" x="1091.5" y="64.0" width="8.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T10:56:20Z to 2026-12-02T11:08:56Z
+max el 65.4 deg"/>
+<rect class="pass" x="1102.2" y="64.0" width="6.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T11:11:39Z to 2026-12-02T11:20:57Z
+max el 49.9 deg"/>
+<rect class="pass" x="1131.5" y="64.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T11:53:32Z to 2026-12-02T12:00:00Z
+max el 28.5 deg"/>
+<rect class="bar" x="185.5" y="61.0" width="8.8" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A2
+2026-12-01T13:19:29Z to 2026-12-01T13:32:07Z
+12.6 min, pass max el 76.9 deg"/>
+<rect class="bar" x="330.8" y="61.0" width="6.2" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A2
+2026-12-01T16:47:26Z to 2026-12-01T16:56:17Z
+8.8 min, pass max el 19.3 deg"/>
+<rect class="bar" x="397.7" y="61.0" width="7.5" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A2
+2026-12-01T18:23:15Z to 2026-12-01T18:34:03Z
+10.8 min, pass max el 65.3 deg"/>
+<rect class="bar" x="422.7" y="61.0" width="4.6" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-NORTH/A2
+2026-12-01T18:58:55Z to 2026-12-01T19:05:29Z
+6.6 min, pass max el 11.3 deg"/>
+<rect class="bar" x="492.3" y="61.0" width="6.2" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A2
+2026-12-01T20:38:34Z to 2026-12-01T20:47:24Z
+8.8 min, pass max el 21.5 deg"/>
+<rect class="bar" x="558.9" y="61.0" width="7.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A2
+2026-12-01T22:13:53Z to 2026-12-01T22:24:07Z
+10.2 min, pass max el 79.8 deg"/>
+<rect class="bar" x="888.9" y="61.0" width="6.3" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A2
+2026-12-02T06:06:15Z to 2026-12-02T06:15:16Z
+9.0 min, pass max el 25.0 deg"/>
+<rect class="bar" x="950.7" y="61.0" width="6.8" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A2
+2026-12-02T07:34:48Z to 2026-12-02T07:44:35Z
+9.8 min, pass max el 28.0 deg"/>
+<rect class="bar" x="1019.8" y="61.0" width="8.8" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A2
+2026-12-02T09:13:43Z to 2026-12-02T09:26:19Z
+12.6 min, pass max el 82.0 deg"/>
+<rect class="bar" x="1091.5" y="61.0" width="8.8" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A2
+2026-12-02T10:56:21Z to 2026-12-02T11:08:56Z
+12.6 min, pass max el 65.4 deg"/>
+<line class="grid" x1="130" y1="116.0" x2="1136" y2="116.0"/>
+<text class="lbl" x="122" y="105.0" text-anchor="end">GS-WEST</text>
+<rect class="down" x="381.5" y="88.0" width="125.8" height="26.0" rx="3" data-tip="GS-WEST downtime
+2026-12-01T18:00:00Z to 2026-12-01T21:00:00Z
+planned antenna maintenance"/>
+<rect class="pass" x="179.3" y="94.0" width="5.8" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T13:10:30Z to 2026-12-01T13:18:46Z
+max el 85.5 deg"/>
+<rect class="pass" x="244.9" y="94.0" width="4.3" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T14:44:29Z to 2026-12-01T14:50:42Z
+max el 16.1 deg"/>
+<rect class="pass" x="250.3" y="94.0" width="3.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T14:52:13Z to 2026-12-01T14:57:10Z
+max el 15.3 deg"/>
+<rect class="pass" x="277.1" y="94.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T15:30:34Z to 2026-12-01T15:39:25Z
+max el 78.9 deg"/>
+<rect class="pass" x="314.7" y="94.0" width="7.1" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T16:24:24Z to 2026-12-01T16:34:30Z
+max el 50.4 deg"/>
+<rect class="pass" x="344.6" y="94.0" width="4.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T17:07:13Z to 2026-12-01T17:13:06Z
+max el 19.2 deg"/>
+<rect class="pass" x="379.7" y="94.0" width="3.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T17:57:25Z to 2026-12-01T18:01:53Z
+max el 15.0 deg"/>
+<rect class="pass" x="403.2" y="94.0" width="5.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T18:31:04Z to 2026-12-01T18:38:52Z
+max el 60.1 deg"/>
+<rect class="pass" x="410.7" y="94.0" width="4.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T18:41:47Z to 2026-12-01T18:48:51Z
+max el 27.3 deg"/>
+<rect class="pass" x="444.8" y="94.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T19:30:33Z to 2026-12-01T19:37:05Z
+max el 28.1 deg"/>
+<rect class="pass" x="461.4" y="94.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T19:54:19Z to 2026-12-01T20:01:41Z
+max el 30.5 deg"/>
+<rect class="pass" x="530.9" y="94.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T21:33:50Z to 2026-12-01T21:41:10Z
+max el 31.2 deg"/>
+<rect class="pass" x="614.5" y="94.0" width="2.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T23:33:33Z to 2026-12-01T23:37:10Z
+max el 12.6 deg"/>
+<rect class="pass" x="682.1" y="94.0" width="5.7" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T01:10:20Z to 2026-12-02T01:18:33Z
+max el 68.0 deg"/>
+<rect class="pass" x="683.5" y="94.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T01:12:17Z to 2026-12-02T01:21:48Z
+max el 35.3 deg"/>
+<rect class="pass" x="753.6" y="94.0" width="2.9" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T02:52:33Z to 2026-12-02T02:56:42Z
+max el 13.4 deg"/>
+<rect class="pass" x="755.3" y="94.0" width="5.7" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T02:55:03Z to 2026-12-02T03:03:13Z
+max el 23.6 deg"/>
+<rect class="pass" x="800.5" y="94.0" width="6.1" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T03:59:48Z to 2026-12-02T04:08:32Z
+max el 58.7 deg"/>
+<rect class="pass" x="852.1" y="94.0" width="4.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T05:13:39Z to 2026-12-02T05:19:41Z
+max el 21.3 deg"/>
+<rect class="pass" x="889.7" y="94.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T06:07:28Z to 2026-12-02T06:15:02Z
+max el 78.4 deg"/>
+<rect class="pass" x="902.5" y="94.0" width="5.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T06:25:47Z to 2026-12-02T06:33:50Z
+max el 51.6 deg"/>
+<rect class="pass" x="918.2" y="94.0" width="4.4" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T06:48:10Z to 2026-12-02T06:54:25Z
+max el 22.2 deg"/>
+<rect class="pass" x="964.2" y="94.0" width="5.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T07:54:01Z to 2026-12-02T08:01:42Z
+max el 36.7 deg"/>
+<rect class="pass" x="970.9" y="94.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T08:03:41Z to 2026-12-02T08:05:41Z
+max el 10.7 deg"/>
+<rect class="pass" x="1033.9" y="94.0" width="4.7" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T09:33:52Z to 2026-12-02T09:40:38Z
+max el 24.7 deg"/>
+<rect class="pass" x="1113.2" y="94.0" width="3.1" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T11:27:22Z to 2026-12-02T11:31:49Z
+max el 14.2 deg"/>
+<rect class="bar" x="179.3" y="91.0" width="5.8" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-WEST
+2026-12-01T13:10:31Z to 2026-12-01T13:18:46Z
+8.2 min, pass max el 85.5 deg"/>
+<rect class="bar" x="277.1" y="91.0" width="6.2" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-WEST
+2026-12-01T15:30:35Z to 2026-12-01T15:39:25Z
+8.8 min, pass max el 78.9 deg"/>
+<rect class="bar" x="530.9" y="91.0" width="5.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-WEST
+2026-12-01T21:33:51Z to 2026-12-01T21:41:10Z
+7.3 min, pass max el 31.2 deg"/>
+<rect class="bar" x="682.1" y="91.0" width="5.7" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-WEST
+2026-12-02T01:10:21Z to 2026-12-02T01:18:33Z
+8.2 min, pass max el 68.0 deg"/>
+<rect class="bar" x="800.5" y="91.0" width="6.1" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-WEST
+2026-12-02T03:59:49Z to 2026-12-02T04:08:32Z
+8.7 min, pass max el 58.7 deg"/>
+<rect class="bar" x="853.1" y="91.0" width="2.2" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-WEST
+2026-12-02T05:15:05Z to 2026-12-02T05:18:14Z
+3.1 min, pass max el 21.3 deg"/>
+<rect class="bar" x="889.7" y="91.0" width="5.3" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-WEST
+2026-12-02T06:07:29Z to 2026-12-02T06:15:02Z
+7.5 min, pass max el 78.4 deg"/>
+<rect class="bar" x="902.5" y="91.0" width="5.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-WEST
+2026-12-02T06:25:48Z to 2026-12-02T06:33:50Z
+8.0 min, pass max el 51.6 deg"/>
+<rect class="bar" x="918.2" y="91.0" width="4.4" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-WEST
+2026-12-02T06:48:11Z to 2026-12-02T06:54:25Z
+6.2 min, pass max el 22.2 deg"/>
+<rect class="bar" x="964.2" y="91.0" width="5.4" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-WEST
+2026-12-02T07:54:02Z to 2026-12-02T08:01:42Z
+7.7 min, pass max el 36.7 deg"/>
+<rect class="bar" x="1033.9" y="91.0" width="4.7" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-WEST
+2026-12-02T09:33:53Z to 2026-12-02T09:40:38Z
+6.8 min, pass max el 24.7 deg"/>
+<line class="grid" x1="130" y1="146.0" x2="1136" y2="146.0"/>
+<text class="lbl" x="122" y="135.0" text-anchor="end">GS-EAST</text>
+<rect class="pass" x="140.7" y="124.0" width="5.4" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T12:15:21Z to 2026-12-01T12:23:04Z
+max el 28.9 deg"/>
+<rect class="pass" x="174.9" y="124.0" width="7.0" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T13:04:19Z to 2026-12-01T13:14:24Z
+max el 52.3 deg"/>
+<rect class="pass" x="186.4" y="124.0" width="2.8" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T13:20:46Z to 2026-12-01T13:24:50Z
+max el 13.2 deg"/>
+<rect class="pass" x="209.0" y="124.0" width="4.7" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T13:53:07Z to 2026-12-01T13:59:47Z
+max el 21.3 deg"/>
+<rect class="pass" x="247.5" y="124.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T14:48:12Z to 2026-12-01T14:55:49Z
+max el 20.0 deg"/>
+<rect class="pass" x="257.5" y="124.0" width="2.0" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T15:02:27Z to 2026-12-01T15:05:21Z
+max el 11.5 deg"/>
+<rect class="pass" x="269.5" y="124.0" width="4.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T15:19:45Z to 2026-12-01T15:25:52Z
+max el 21.3 deg"/>
+<rect class="pass" x="276.5" y="124.0" width="5.7" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T15:29:40Z to 2026-12-01T15:37:53Z
+max el 68.5 deg"/>
+<rect class="pass" x="311.2" y="124.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T16:19:21Z to 2026-12-01T16:26:57Z
+max el 87.8 deg"/>
+<rect class="pass" x="326.4" y="124.0" width="5.0" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T16:41:04Z to 2026-12-01T16:48:10Z
+max el 26.7 deg"/>
+<rect class="pass" x="335.6" y="124.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T16:54:15Z to 2026-12-01T17:00:46Z
+max el 25.0 deg"/>
+<rect class="pass" x="395.7" y="124.0" width="5.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T18:20:20Z to 2026-12-01T18:28:20Z
+max el 50.4 deg"/>
+<rect class="pass" x="542.9" y="124.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T21:51:04Z to 2026-12-01T21:58:24Z
+max el 18.9 deg"/>
+<rect class="pass" x="548.3" y="124.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T21:58:48Z to 2026-12-01T22:06:25Z
+max el 36.4 deg"/>
+<rect class="pass" x="613.7" y="124.0" width="7.1" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T23:32:20Z to 2026-12-01T23:42:32Z
+max el 56.4 deg"/>
+<rect class="pass" x="617.9" y="124.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T23:38:24Z to 2026-12-01T23:45:56Z
+max el 32.7 deg"/>
+<rect class="pass" x="665.2" y="124.0" width="6.0" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T00:46:09Z to 2026-12-02T00:54:41Z
+max el 49.2 deg"/>
+<rect class="pass" x="689.6" y="124.0" width="2.5" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T01:20:58Z to 2026-12-02T01:24:33Z
+max el 12.4 deg"/>
+<rect class="pass" x="720.8" y="124.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T02:05:44Z to 2026-12-02T02:07:42Z
+max el 10.8 deg"/>
+<rect class="pass" x="735.1" y="124.0" width="2.8" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T02:26:08Z to 2026-12-02T02:30:10Z
+max el 12.8 deg"/>
+<rect class="pass" x="758.0" y="124.0" width="4.8" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T02:58:55Z to 2026-12-02T03:05:46Z
+max el 33.0 deg"/>
+<rect class="pass" x="760.3" y="124.0" width="2.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T03:02:11Z to 2026-12-02T03:05:33Z
+max el 12.1 deg"/>
+<rect class="pass" x="768.1" y="124.0" width="4.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T03:13:23Z to 2026-12-02T03:19:18Z
+max el 18.9 deg"/>
+<rect class="pass" x="784.7" y="124.0" width="5.4" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T03:37:06Z to 2026-12-02T03:44:52Z
+max el 54.5 deg"/>
+<rect class="pass" x="824.7" y="124.0" width="3.0" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T04:34:27Z to 2026-12-02T04:38:44Z
+max el 14.5 deg"/>
+<rect class="pass" x="829.2" y="124.0" width="5.2" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T04:40:48Z to 2026-12-02T04:48:12Z
+max el 30.8 deg"/>
+<rect class="pass" x="834.3" y="124.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T04:48:06Z to 2026-12-02T04:55:22Z
+max el 30.6 deg"/>
+<rect class="pass" x="898.6" y="124.0" width="5.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T06:20:14Z to 2026-12-02T06:27:59Z
+max el 40.0 deg"/>
+<rect class="pass" x="1047.3" y="124.0" width="5.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T09:52:59Z to 2026-12-02T10:00:45Z
+max el 40.6 deg"/>
+<rect class="pass" x="1117.0" y="124.0" width="5.2" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T11:32:47Z to 2026-12-02T11:40:10Z
+max el 30.5 deg"/>
+<rect class="bar" x="269.6" y="121.0" width="4.3" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EAST
+2026-12-01T15:19:46Z to 2026-12-01T15:25:52Z
+6.1 min, pass max el 21.3 deg"/>
+<rect class="bar" x="311.2" y="121.0" width="5.3" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EAST
+2026-12-01T16:19:22Z to 2026-12-01T16:26:57Z
+7.6 min, pass max el 87.8 deg"/>
+<rect class="bar" x="326.4" y="121.0" width="4.9" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-01T16:41:05Z to 2026-12-01T16:48:10Z
+7.1 min, pass max el 26.7 deg"/>
+<rect class="bar" x="335.6" y="121.0" width="4.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EAST
+2026-12-01T16:54:16Z to 2026-12-01T17:00:46Z
+6.5 min, pass max el 25.0 deg"/>
+<rect class="bar" x="395.7" y="121.0" width="5.6" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-01T18:20:21Z to 2026-12-01T18:28:20Z
+8.0 min, pass max el 50.4 deg"/>
+<rect class="bar" x="548.3" y="121.0" width="5.3" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-01T21:58:49Z to 2026-12-01T22:06:25Z
+7.6 min, pass max el 36.4 deg"/>
+<rect class="bar" x="617.9" y="121.0" width="5.3" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-01T23:38:25Z to 2026-12-01T23:45:56Z
+7.5 min, pass max el 32.7 deg"/>
+<rect class="bar" x="667.2" y="121.0" width="2.1" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-EAST
+2026-12-02T00:48:54Z to 2026-12-02T00:51:54Z
+3.0 min, pass max el 49.2 deg"/>
+<rect class="bar" x="758.0" y="121.0" width="4.8" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EAST
+2026-12-02T02:58:56Z to 2026-12-02T03:05:46Z
+6.8 min, pass max el 33.0 deg"/>
+<rect class="bar" x="784.7" y="121.0" width="5.4" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EAST
+2026-12-02T03:37:07Z to 2026-12-02T03:44:52Z
+7.8 min, pass max el 54.5 deg"/>
+<rect class="bar" x="824.7" y="121.0" width="3.0" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EAST
+2026-12-02T04:34:28Z to 2026-12-02T04:38:44Z
+4.3 min, pass max el 14.5 deg"/>
+<rect class="bar" x="831.2" y="121.0" width="2.1" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-02T04:43:44Z to 2026-12-02T04:46:44Z
+3.0 min, pass max el 30.8 deg"/>
+<rect class="bar" x="898.6" y="121.0" width="5.4" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-02T06:20:15Z to 2026-12-02T06:27:59Z
+7.7 min, pass max el 40.0 deg"/>
+<rect class="bar" x="1047.3" y="121.0" width="5.4" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-02T09:53:00Z to 2026-12-02T10:00:45Z
+7.8 min, pass max el 40.6 deg"/>
+<rect class="bar" x="1117.0" y="121.0" width="5.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-02T11:32:48Z to 2026-12-02T11:40:10Z
+7.4 min, pass max el 30.5 deg"/>
+<line class="grid" x1="130" y1="176.0" x2="1136" y2="176.0"/>
+<text class="lbl" x="122" y="165.0" text-anchor="end">GS-SOUTH</text>
+<rect class="pass" x="143.1" y="154.0" width="6.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T12:18:43Z to 2026-12-01T12:28:01Z
+max el 45.0 deg"/>
+<rect class="pass" x="148.9" y="154.0" width="2.0" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T12:27:02Z to 2026-12-01T12:29:57Z
+max el 5.6 deg"/>
+<rect class="pass" x="158.5" y="154.0" width="7.3" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T12:40:48Z to 2026-12-01T12:51:12Z
+max el 87.3 deg"/>
+<rect class="pass" x="166.4" y="154.0" width="5.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T12:52:03Z to 2026-12-01T13:00:00Z
+max el 17.6 deg"/>
+<rect class="pass" x="228.5" y="154.0" width="5.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T14:21:02Z to 2026-12-01T14:29:03Z
+max el 16.3 deg"/>
+<rect class="pass" x="295.2" y="154.0" width="4.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T15:56:24Z to 2026-12-01T16:03:15Z
+max el 9.1 deg"/>
+<rect class="pass" x="365.9" y="154.0" width="8.6" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T17:37:35Z to 2026-12-01T17:49:50Z
+max el 40.0 deg"/>
+<rect class="pass" x="382.3" y="154.0" width="6.8" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T18:01:06Z to 2026-12-01T18:10:48Z
+max el 33.2 deg"/>
+<rect class="pass" x="429.5" y="154.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T19:08:45Z to 2026-12-01T19:15:12Z
+max el 10.3 deg"/>
+<rect class="pass" x="437.5" y="154.0" width="8.1" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T19:20:09Z to 2026-12-01T19:31:44Z
+max el 31.1 deg"/>
+<rect class="pass" x="451.5" y="154.0" width="7.2" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T19:40:14Z to 2026-12-01T19:50:31Z
+max el 53.9 deg"/>
+<rect class="pass" x="495.5" y="154.0" width="7.7" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T20:43:12Z to 2026-12-01T20:54:12Z
+max el 83.2 deg"/>
+<rect class="pass" x="521.8" y="154.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T21:20:47Z to 2026-12-01T21:30:22Z
+max el 27.5 deg"/>
+<rect class="pass" x="527.7" y="154.0" width="4.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T21:29:15Z to 2026-12-01T21:35:08Z
+max el 10.5 deg"/>
+<rect class="pass" x="551.8" y="154.0" width="6.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T22:03:42Z to 2026-12-01T22:12:57Z
+max el 32.2 deg"/>
+<rect class="pass" x="566.0" y="154.0" width="3.9" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T22:24:04Z to 2026-12-01T22:29:43Z
+max el 8.6 deg"/>
+<rect class="pass" x="591.8" y="154.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T23:01:00Z to 2026-12-01T23:10:35Z
+max el 74.4 deg"/>
+<rect class="pass" x="591.8" y="154.0" width="6.9" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T23:01:00Z to 2026-12-01T23:10:55Z
+max el 34.6 deg"/>
+<rect class="pass" x="597.1" y="154.0" width="6.9" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T23:08:36Z to 2026-12-01T23:18:26Z
+max el 36.1 deg"/>
+<rect class="pass" x="618.2" y="154.0" width="6.0" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T23:38:49Z to 2026-12-01T23:47:28Z
+max el 21.9 deg"/>
+<rect class="pass" x="660.8" y="154.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T00:39:44Z to 2026-12-02T00:41:30Z
+max el 5.4 deg"/>
+<rect class="pass" x="661.4" y="154.0" width="7.2" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T00:40:37Z to 2026-12-02T00:50:59Z
+max el 74.7 deg"/>
+<rect class="pass" x="663.9" y="154.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T00:44:17Z to 2026-12-02T00:53:06Z
+max el 22.0 deg"/>
+<rect class="pass" x="731.6" y="154.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T02:21:06Z to 2026-12-02T02:28:24Z
+max el 13.3 deg"/>
+<rect class="pass" x="881.2" y="154.0" width="6.9" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T05:55:18Z to 2026-12-02T06:05:06Z
+max el 36.2 deg"/>
+<rect class="pass" x="921.5" y="154.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T06:52:59Z to 2026-12-02T07:00:16Z
+max el 11.8 deg"/>
+<rect class="pass" x="950.6" y="154.0" width="7.2" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T07:34:33Z to 2026-12-02T07:44:48Z
+max el 50.8 deg"/>
+<rect class="pass" x="979.1" y="154.0" width="8.3" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T08:15:20Z to 2026-12-02T08:27:09Z
+max el 34.4 deg"/>
+<rect class="pass" x="988.7" y="154.0" width="7.7" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T08:29:08Z to 2026-12-02T08:40:06Z
+max el 73.6 deg"/>
+<rect class="pass" x="1020.8" y="154.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T09:15:07Z to 2026-12-02T09:24:41Z
+max el 27.2 deg"/>
+<rect class="pass" x="1050.4" y="154.0" width="8.5" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T09:57:29Z to 2026-12-02T10:09:37Z
+max el 36.8 deg"/>
+<rect class="pass" x="1052.1" y="154.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T09:59:50Z to 2026-12-02T10:09:22Z
+max el 31.3 deg"/>
+<rect class="pass" x="1058.4" y="154.0" width="3.2" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T10:08:54Z to 2026-12-02T10:13:26Z
+max el 7.3 deg"/>
+<rect class="pass" x="1075.0" y="154.0" width="4.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T10:32:40Z to 2026-12-02T10:38:33Z
+max el 10.2 deg"/>
+<rect class="pass" x="1090.8" y="154.0" width="7.0" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T10:55:18Z to 2026-12-02T11:05:15Z
+max el 35.9 deg"/>
+<rect class="pass" x="1103.1" y="154.0" width="6.7" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T11:12:55Z to 2026-12-02T11:22:30Z
+max el 39.0 deg"/>
+<rect class="pass" x="1118.8" y="154.0" width="6.4" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T11:35:24Z to 2026-12-02T11:44:35Z
+max el 24.6 deg"/>
+<rect class="pass" x="1125.1" y="154.0" width="4.5" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T11:44:20Z to 2026-12-02T11:50:43Z
+max el 8.5 deg"/>
+<rect class="bar" x="143.1" y="151.0" width="6.5" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-01T12:18:44Z to 2026-12-01T12:28:01Z
+9.3 min, pass max el 45.0 deg"/>
+<rect class="bar" x="166.4" y="151.0" width="5.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-01T12:52:04Z to 2026-12-01T13:00:00Z
+7.9 min, pass max el 17.6 deg"/>
+<rect class="bar" x="228.5" y="151.0" width="5.6" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-01T14:21:03Z to 2026-12-01T14:29:03Z
+8.0 min, pass max el 16.3 deg"/>
+<rect class="bar" x="382.3" y="151.0" width="6.8" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-SOUTH
+2026-12-01T18:01:07Z to 2026-12-01T18:10:48Z
+9.7 min, pass max el 33.2 deg"/>
+<rect class="bar" x="438.1" y="151.0" width="6.9" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-SOUTH
+2026-12-01T19:21:04Z to 2026-12-01T19:30:53Z
+9.8 min, pass max el 31.1 deg"/>
+<rect class="bar" x="451.5" y="151.0" width="7.2" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-SOUTH
+2026-12-01T19:40:15Z to 2026-12-01T19:50:31Z
+10.3 min, pass max el 53.9 deg"/>
+<rect class="bar" x="495.5" y="151.0" width="7.7" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-SOUTH
+2026-12-01T20:43:13Z to 2026-12-01T20:54:12Z
+11.0 min, pass max el 83.2 deg"/>
+<rect class="bar" x="527.7" y="151.0" width="4.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-01T21:29:16Z to 2026-12-01T21:35:08Z
+5.9 min, pass max el 10.5 deg"/>
+<rect class="bar" x="551.8" y="151.0" width="6.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-01T22:03:43Z to 2026-12-01T22:12:57Z
+9.2 min, pass max el 32.2 deg"/>
+<rect class="bar" x="591.8" y="151.0" width="6.7" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-01T23:01:01Z to 2026-12-01T23:10:35Z
+9.6 min, pass max el 74.4 deg"/>
+<rect class="bar" x="618.2" y="151.0" width="6.0" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-01T23:38:50Z to 2026-12-01T23:47:28Z
+8.6 min, pass max el 21.9 deg"/>
+<rect class="bar" x="663.9" y="151.0" width="6.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-SOUTH
+2026-12-02T00:44:18Z to 2026-12-02T00:53:06Z
+8.8 min, pass max el 22.0 deg"/>
+<rect class="bar" x="731.6" y="151.0" width="5.1" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-SOUTH
+2026-12-02T02:21:07Z to 2026-12-02T02:28:24Z
+7.3 min, pass max el 13.3 deg"/>
+<rect class="bar" x="881.2" y="151.0" width="6.8" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T05:55:19Z to 2026-12-02T06:05:06Z
+9.8 min, pass max el 36.2 deg"/>
+<rect class="bar" x="950.6" y="151.0" width="7.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T07:34:34Z to 2026-12-02T07:44:48Z
+10.2 min, pass max el 50.8 deg"/>
+<rect class="bar" x="988.7" y="151.0" width="7.6" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-SOUTH
+2026-12-02T08:29:09Z to 2026-12-02T08:40:06Z
+10.9 min, pass max el 73.6 deg"/>
+<rect class="bar" x="1020.8" y="151.0" width="6.7" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T09:15:08Z to 2026-12-02T09:24:41Z
+9.6 min, pass max el 27.2 deg"/>
+<rect class="bar" x="1052.1" y="151.0" width="6.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-SOUTH
+2026-12-02T09:59:51Z to 2026-12-02T10:09:22Z
+9.5 min, pass max el 31.3 deg"/>
+<rect class="bar" x="1075.0" y="151.0" width="4.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-02T10:32:41Z to 2026-12-02T10:38:33Z
+5.9 min, pass max el 10.2 deg"/>
+<rect class="bar" x="1090.8" y="151.0" width="6.9" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T10:55:19Z to 2026-12-02T11:05:15Z
+9.9 min, pass max el 35.9 deg"/>
+<rect class="bar" x="1103.1" y="151.0" width="6.7" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-02T11:12:56Z to 2026-12-02T11:22:30Z
+9.6 min, pass max el 39.0 deg"/>
+<rect class="bar" x="1118.8" y="151.0" width="6.4" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-SOUTH
+2026-12-02T11:35:25Z to 2026-12-02T11:44:35Z
+9.2 min, pass max el 24.6 deg"/>
+<line class="grid" x1="130" y1="206.0" x2="1136" y2="206.0"/>
+<text class="lbl" x="122" y="195.0" text-anchor="end">GS-EQUATOR</text>
+<rect class="down" x="716.8" y="178.0" width="83.8" height="26.0" rx="3" data-tip="GS-EQUATOR downtime
+2026-12-02T02:00:00Z to 2026-12-02T04:00:00Z
+power work"/>
+<rect class="pass" x="136.3" y="184.0" width="4.1" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T12:08:58Z to 2026-12-01T12:14:54Z
+max el 19.1 deg"/>
+<rect class="pass" x="139.2" y="184.0" width="3.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T12:13:14Z to 2026-12-01T12:18:06Z
+max el 15.2 deg"/>
+<rect class="pass" x="159.6" y="184.0" width="6.0" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-01T12:42:25Z to 2026-12-01T12:51:02Z
+max el 39.3 deg"/>
+<rect class="pass" x="205.5" y="184.0" width="4.4" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-01T13:48:07Z to 2026-12-01T13:54:26Z
+max el 21.1 deg"/>
+<rect class="pass" x="207.9" y="184.0" width="4.9" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-01T13:51:31Z to 2026-12-01T13:58:29Z
+max el 26.5 deg"/>
+<rect class="pass" x="232.4" y="184.0" width="5.7" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-01T14:26:30Z to 2026-12-01T14:34:42Z
+max el 31.3 deg"/>
+<rect class="pass" x="305.0" y="184.0" width="5.6" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-01T16:10:30Z to 2026-12-01T16:18:32Z
+max el 29.2 deg"/>
+<rect class="pass" x="341.4" y="184.0" width="7.3" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-01T17:02:38Z to 2026-12-01T17:13:04Z
+max el 83.4 deg"/>
+<rect class="pass" x="377.5" y="184.0" width="5.8" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-01T17:54:18Z to 2026-12-01T18:02:34Z
+max el 32.2 deg"/>
+<rect class="pass" x="386.3" y="184.0" width="5.8" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-01T18:06:51Z to 2026-12-01T18:15:13Z
+max el 42.4 deg"/>
+<rect class="pass" x="445.7" y="184.0" width="2.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T19:31:56Z to 2026-12-01T19:34:55Z
+max el 11.9 deg"/>
+<rect class="pass" x="449.9" y="184.0" width="6.1" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-01T19:37:57Z to 2026-12-01T19:46:39Z
+max el 41.5 deg"/>
+<rect class="pass" x="485.0" y="184.0" width="5.2" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-01T20:28:07Z to 2026-12-01T20:35:36Z
+max el 66.3 deg"/>
+<rect class="pass" x="504.6" y="184.0" width="5.1" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-01T20:56:10Z to 2026-12-01T21:03:32Z
+max el 32.1 deg"/>
+<rect class="pass" x="510.6" y="184.0" width="4.3" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-01T21:04:51Z to 2026-12-01T21:10:58Z
+max el 21.7 deg"/>
+<rect class="pass" x="522.3" y="184.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-01T21:21:35Z to 2026-12-01T21:30:40Z
+max el 60.4 deg"/>
+<rect class="pass" x="594.8" y="184.0" width="6.4" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-01T23:05:19Z to 2026-12-01T23:14:31Z
+max el 89.3 deg"/>
+<rect class="pass" x="638.0" y="184.0" width="3.9" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T00:07:09Z to 2026-12-02T00:12:43Z
+max el 17.5 deg"/>
+<rect class="pass" x="638.8" y="184.0" width="4.8" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T00:08:18Z to 2026-12-02T00:15:10Z
+max el 25.4 deg"/>
+<rect class="pass" x="667.4" y="184.0" width="6.4" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-02T00:49:10Z to 2026-12-02T00:58:17Z
+max el 65.4 deg"/>
+<rect class="pass" x="707.0" y="184.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-A
+2026-12-02T01:45:59Z to 2026-12-02T01:52:34Z
+max el 23.1 deg"/>
+<rect class="pass" x="708.8" y="184.0" width="3.6" height="14.0" rx="3" data-tip="visible: SYNTH-MID-B
+2026-12-02T01:48:31Z to 2026-12-02T01:53:37Z
+max el 15.8 deg"/>
+<rect class="pass" x="740.0" y="184.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-02T02:33:05Z to 2026-12-02T02:42:03Z
+max el 52.7 deg"/>
+<rect class="pass" x="797.3" y="184.0" width="3.8" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T03:55:10Z to 2026-12-02T04:00:37Z
+max el 14.3 deg"/>
+<rect class="pass" x="812.5" y="184.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-02T04:16:58Z to 2026-12-02T04:25:53Z
+max el 50.9 deg"/>
+<rect class="pass" x="830.0" y="184.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T04:41:59Z to 2026-12-02T04:43:50Z
+max el 10.6 deg"/>
+<rect class="pass" x="867.3" y="184.0" width="6.5" height="14.0" rx="3" data-tip="visible: SYNTH-INCL-A
+2026-12-02T05:35:19Z to 2026-12-02T05:44:34Z
+max el 32.8 deg"/>
+<rect class="pass" x="885.0" y="184.0" width="6.3" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-02T06:00:45Z to 2026-12-02T06:09:48Z
+max el 59.2 deg"/>
+<rect class="pass" x="895.9" y="184.0" width="5.3" height="14.0" rx="3" data-tip="visible: SYNTH-POLAR-A
+2026-12-02T06:16:17Z to 2026-12-02T06:23:53Z
+max el 28.4 deg"/>
+<rect class="pass" x="945.8" y="184.0" width="1.5" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T07:27:40Z to 2026-12-02T07:29:42Z
+max el 10.8 deg"/>
+<rect class="pass" x="957.5" y="184.0" width="6.4" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-02T07:44:30Z to 2026-12-02T07:53:41Z
+max el 79.9 deg"/>
+<rect class="pass" x="982.7" y="184.0" width="5.0" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-B
+2026-12-02T08:20:35Z to 2026-12-02T08:27:48Z
+max el 44.1 deg"/>
+<rect class="pass" x="1010.5" y="184.0" width="4.8" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-C
+2026-12-02T09:00:19Z to 2026-12-02T09:07:13Z
+max el 26.2 deg"/>
+<rect class="pass" x="1011.4" y="184.0" width="4.6" height="14.0" rx="3" data-tip="visible: SYNTH-SSO-A
+2026-12-02T09:01:36Z to 2026-12-02T09:08:12Z
+max el 25.8 deg"/>
+<rect class="pass" x="1030.0" y="184.0" width="6.4" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-02T09:28:18Z to 2026-12-02T09:37:28Z
+max el 70.5 deg"/>
+<rect class="pass" x="1102.7" y="184.0" width="6.2" height="14.0" rx="3" data-tip="visible: SYNTH-EQ-A
+2026-12-02T11:12:16Z to 2026-12-02T11:21:08Z
+max el 47.3 deg"/>
+<rect class="bar" x="139.3" y="181.0" width="3.4" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EQUATOR
+2026-12-01T12:13:15Z to 2026-12-01T12:18:06Z
+4.8 min, pass max el 15.2 deg"/>
+<rect class="bar" x="159.6" y="181.0" width="6.0" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T12:42:26Z to 2026-12-01T12:51:02Z
+8.6 min, pass max el 39.3 deg"/>
+<rect class="bar" x="207.9" y="181.0" width="4.9" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EQUATOR
+2026-12-01T13:51:32Z to 2026-12-01T13:58:29Z
+7.0 min, pass max el 26.5 deg"/>
+<rect class="bar" x="232.4" y="181.0" width="5.7" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T14:26:31Z to 2026-12-01T14:34:42Z
+8.2 min, pass max el 31.3 deg"/>
+<rect class="bar" x="305.0" y="181.0" width="5.6" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T16:10:31Z to 2026-12-01T16:18:32Z
+8.0 min, pass max el 29.2 deg"/>
+<rect class="bar" x="377.5" y="181.0" width="5.8" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T17:54:19Z to 2026-12-01T18:02:34Z
+8.2 min, pass max el 32.2 deg"/>
+<rect class="bar" x="449.9" y="181.0" width="6.1" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T19:37:58Z to 2026-12-01T19:46:39Z
+8.7 min, pass max el 41.5 deg"/>
+<rect class="bar" x="485.0" y="181.0" width="5.2" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EQUATOR
+2026-12-01T20:28:08Z to 2026-12-01T20:35:36Z
+7.5 min, pass max el 66.3 deg"/>
+<rect class="bar" x="510.6" y="181.0" width="4.3" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EQUATOR
+2026-12-01T21:04:52Z to 2026-12-01T21:10:58Z
+6.1 min, pass max el 21.7 deg"/>
+<rect class="bar" x="522.3" y="181.0" width="6.3" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T21:21:36Z to 2026-12-01T21:30:40Z
+9.1 min, pass max el 60.4 deg"/>
+<rect class="bar" x="594.8" y="181.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T23:05:20Z to 2026-12-01T23:14:31Z
+9.2 min, pass max el 89.3 deg"/>
+<rect class="bar" x="638.8" y="181.0" width="4.8" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EQUATOR
+2026-12-02T00:08:19Z to 2026-12-02T00:15:10Z
+6.8 min, pass max el 25.4 deg"/>
+<rect class="bar" x="667.4" y="181.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T00:49:11Z to 2026-12-02T00:58:17Z
+9.1 min, pass max el 65.4 deg"/>
+<rect class="bar" x="708.3" y="181.0" width="2.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EQUATOR
+2026-12-02T01:47:47Z to 2026-12-02T01:50:47Z
+3.0 min, pass max el 23.1 deg"/>
+<rect class="bar" x="812.5" y="181.0" width="6.2" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T04:16:59Z to 2026-12-02T04:25:53Z
+8.9 min, pass max el 50.9 deg"/>
+<rect class="bar" x="885.0" y="181.0" width="6.3" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T06:00:46Z to 2026-12-02T06:09:48Z
+9.0 min, pass max el 59.2 deg"/>
+<rect class="bar" x="957.5" y="181.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T07:44:30Z to 2026-12-02T07:53:41Z
+9.2 min, pass max el 79.9 deg"/>
+<rect class="bar" x="982.7" y="181.0" width="5.0" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EQUATOR
+2026-12-02T08:20:36Z to 2026-12-02T08:27:48Z
+7.2 min, pass max el 44.1 deg"/>
+<rect class="bar" x="1011.4" y="181.0" width="4.6" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EQUATOR
+2026-12-02T09:01:37Z to 2026-12-02T09:08:12Z
+6.6 min, pass max el 25.8 deg"/>
+<rect class="bar" x="1030.0" y="181.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T09:28:19Z to 2026-12-02T09:37:28Z
+9.2 min, pass max el 70.5 deg"/>
+<rect class="bar" x="1102.7" y="181.0" width="6.2" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T11:12:17Z to 2026-12-02T11:21:08Z
+8.8 min, pass max el 47.3 deg"/>
+</svg>
+<ul class="legend"><li><i style="background:var(--s0)"></i>SYNTH-SSO-A</li><li><i style="background:var(--s1)"></i>SYNTH-SSO-B</li><li><i style="background:var(--s2)"></i>SYNTH-SSO-C</li><li><i style="background:var(--s3)"></i>SYNTH-MID-A</li><li><i style="background:var(--s4)"></i>SYNTH-MID-B</li><li><i style="background:var(--s5)"></i>SYNTH-POLAR-A</li><li><i style="background:var(--s6)"></i>SYNTH-INCL-A</li><li><i style="background:var(--s7)"></i>SYNTH-EQ-A</li><li><i style="border:1px solid var(--pass)"></i>visible pass (not booked)</li><li><i style="background:var(--down)"></i>station downtime</li></ul></div>
+<h2>By satellite</h2>
+<div class="card"><svg viewBox="0 0 1160 274" role="img" aria-label="Contacts by satellite">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--down)" stroke-width="2"/></pattern></defs>
+<line class="grid" x1="130.0" y1="20" x2="130.0" y2="266"/>
+<text x="130.0" y="16" text-anchor="middle">12:00</text>
+<line class="grid" x1="213.8" y1="20" x2="213.8" y2="266"/>
+<text x="213.8" y="16" text-anchor="middle">14:00</text>
+<line class="grid" x1="297.7" y1="20" x2="297.7" y2="266"/>
+<text x="297.7" y="16" text-anchor="middle">16:00</text>
+<line class="grid" x1="381.5" y1="20" x2="381.5" y2="266"/>
+<text x="381.5" y="16" text-anchor="middle">18:00</text>
+<line class="grid" x1="465.3" y1="20" x2="465.3" y2="266"/>
+<text x="465.3" y="16" text-anchor="middle">20:00</text>
+<line class="grid" x1="549.2" y1="20" x2="549.2" y2="266"/>
+<text x="549.2" y="16" text-anchor="middle">22:00</text>
+<line class="grid" x1="633.0" y1="20" x2="633.0" y2="266"/>
+<text x="633.0" y="16" text-anchor="middle">02 Dec</text>
+<line class="grid" x1="716.8" y1="20" x2="716.8" y2="266"/>
+<text x="716.8" y="16" text-anchor="middle">02:00</text>
+<line class="grid" x1="800.7" y1="20" x2="800.7" y2="266"/>
+<text x="800.7" y="16" text-anchor="middle">04:00</text>
+<line class="grid" x1="884.5" y1="20" x2="884.5" y2="266"/>
+<text x="884.5" y="16" text-anchor="middle">06:00</text>
+<line class="grid" x1="968.3" y1="20" x2="968.3" y2="266"/>
+<text x="968.3" y="16" text-anchor="middle">08:00</text>
+<line class="grid" x1="1052.2" y1="20" x2="1052.2" y2="266"/>
+<text x="1052.2" y="16" text-anchor="middle">10:00</text>
+<line class="grid" x1="1136.0" y1="20" x2="1136.0" y2="266"/>
+<text x="1136.0" y="16" text-anchor="middle">12:00</text>
+<line class="grid" x1="130" y1="56.0" x2="1136" y2="56.0"/>
+<text class="lbl" x="122" y="45.0" text-anchor="end">SYNTH-SSO-A</text>
+<rect class="passfill" x="130.0" y="34.0" width="4.4" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T12:00:00Z to 2026-12-01T12:06:18Z
+max el 27.4 deg"/>
+<rect class="passfill" x="166.4" y="34.0" width="5.6" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-SOUTH
+2026-12-01T12:52:03Z to 2026-12-01T13:00:00Z
+max el 17.6 deg"/>
+<rect class="passfill" x="194.4" y="34.0" width="4.8" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T13:32:10Z to 2026-12-01T13:39:03Z
+max el 13.1 deg"/>
+<rect class="passfill" x="260.1" y="34.0" width="3.9" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T15:06:11Z to 2026-12-01T15:11:44Z
+max el 9.6 deg"/>
+<rect class="passfill" x="269.5" y="34.0" width="4.3" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-EAST
+2026-12-01T15:19:45Z to 2026-12-01T15:25:52Z
+max el 21.3 deg"/>
+<rect class="passfill" x="324.9" y="34.0" width="4.6" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T16:38:58Z to 2026-12-01T16:45:37Z
+max el 12.3 deg"/>
+<rect class="passfill" x="335.6" y="34.0" width="4.6" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-EAST
+2026-12-01T16:54:15Z to 2026-12-01T17:00:46Z
+max el 25.0 deg"/>
+<rect class="passfill" x="389.6" y="34.0" width="6.1" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T18:11:39Z to 2026-12-01T18:20:20Z
+max el 24.6 deg"/>
+<rect class="passfill" x="403.2" y="34.0" width="5.5" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-WEST
+2026-12-01T18:31:04Z to 2026-12-01T18:38:52Z
+max el 60.1 deg"/>
+<rect class="passfill" x="445.7" y="34.0" width="2.1" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-EQUATOR
+2026-12-01T19:31:56Z to 2026-12-01T19:34:55Z
+max el 11.9 deg"/>
+<rect class="passfill" x="455.2" y="34.0" width="6.9" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T19:45:26Z to 2026-12-01T19:55:17Z
+max el 77.2 deg"/>
+<rect class="passfill" x="510.6" y="34.0" width="4.3" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-EQUATOR
+2026-12-01T21:04:51Z to 2026-12-01T21:10:58Z
+max el 21.7 deg"/>
+<rect class="passfill" x="522.0" y="34.0" width="6.3" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T21:21:02Z to 2026-12-01T21:30:03Z
+max el 27.0 deg"/>
+<rect class="passfill" x="551.8" y="34.0" width="6.5" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-SOUTH
+2026-12-01T22:03:42Z to 2026-12-01T22:12:57Z
+max el 32.2 deg"/>
+<rect class="passfill" x="590.9" y="34.0" width="2.8" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-01T22:59:42Z to 2026-12-01T23:03:43Z
+max el 7.0 deg"/>
+<rect class="passfill" x="618.2" y="34.0" width="6.0" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-SOUTH
+2026-12-01T23:38:49Z to 2026-12-01T23:47:28Z
+max el 21.9 deg"/>
+<rect class="passfill" x="720.8" y="34.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-EAST
+2026-12-02T02:05:44Z to 2026-12-02T02:07:42Z
+max el 10.8 deg"/>
+<rect class="passfill" x="784.7" y="34.0" width="5.4" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-EAST
+2026-12-02T03:37:06Z to 2026-12-02T03:44:52Z
+max el 54.5 deg"/>
+<rect class="passfill" x="852.1" y="34.0" width="4.2" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-WEST
+2026-12-02T05:13:39Z to 2026-12-02T05:19:41Z
+max el 21.3 deg"/>
+<rect class="passfill" x="918.2" y="34.0" width="4.4" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-WEST
+2026-12-02T06:48:10Z to 2026-12-02T06:54:25Z
+max el 22.2 deg"/>
+<rect class="passfill" x="934.3" y="34.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-02T07:11:17Z to 2026-12-02T07:12:28Z
+max el 5.2 deg"/>
+<rect class="passfill" x="999.0" y="34.0" width="6.0" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-02T08:43:53Z to 2026-12-02T08:52:30Z
+max el 22.1 deg"/>
+<rect class="passfill" x="1011.4" y="34.0" width="4.6" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-EQUATOR
+2026-12-02T09:01:36Z to 2026-12-02T09:08:12Z
+max el 25.8 deg"/>
+<rect class="passfill" x="1065.2" y="34.0" width="6.9" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-02T10:18:36Z to 2026-12-02T10:28:29Z
+max el 85.8 deg"/>
+<rect class="passfill" x="1103.1" y="34.0" width="6.7" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-SOUTH
+2026-12-02T11:12:55Z to 2026-12-02T11:22:30Z
+max el 39.0 deg"/>
+<rect class="passfill" x="1131.5" y="34.0" width="4.5" height="14.0" rx="3" data-tip="SYNTH-SSO-A visible from GS-NORTH
+2026-12-02T11:53:32Z to 2026-12-02T12:00:00Z
+max el 28.5 deg"/>
+<rect class="bar" x="130.0" y="31.0" width="4.4" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T12:00:00Z to 2026-12-01T12:06:18Z
+6.3 min, pass max el 27.4 deg"/>
+<rect class="bar" x="166.4" y="31.0" width="5.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-01T12:52:04Z to 2026-12-01T13:00:00Z
+7.9 min, pass max el 17.6 deg"/>
+<rect class="bar" x="194.4" y="31.0" width="4.8" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T13:32:11Z to 2026-12-01T13:39:03Z
+6.9 min, pass max el 13.1 deg"/>
+<rect class="bar" x="269.6" y="31.0" width="4.3" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EAST
+2026-12-01T15:19:46Z to 2026-12-01T15:25:52Z
+6.1 min, pass max el 21.3 deg"/>
+<rect class="bar" x="324.9" y="31.0" width="4.6" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T16:38:59Z to 2026-12-01T16:45:37Z
+6.6 min, pass max el 12.3 deg"/>
+<rect class="bar" x="335.6" y="31.0" width="4.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EAST
+2026-12-01T16:54:16Z to 2026-12-01T17:00:46Z
+6.5 min, pass max el 25.0 deg"/>
+<rect class="bar" x="389.7" y="31.0" width="6.1" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T18:11:40Z to 2026-12-01T18:20:20Z
+8.7 min, pass max el 24.6 deg"/>
+<rect class="bar" x="455.2" y="31.0" width="6.9" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T19:45:27Z to 2026-12-01T19:55:17Z
+9.8 min, pass max el 77.2 deg"/>
+<rect class="bar" x="510.6" y="31.0" width="4.3" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EQUATOR
+2026-12-01T21:04:52Z to 2026-12-01T21:10:58Z
+6.1 min, pass max el 21.7 deg"/>
+<rect class="bar" x="522.0" y="31.0" width="6.3" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-01T21:21:03Z to 2026-12-01T21:30:03Z
+9.0 min, pass max el 27.0 deg"/>
+<rect class="bar" x="551.8" y="31.0" width="6.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-01T22:03:43Z to 2026-12-01T22:12:57Z
+9.2 min, pass max el 32.2 deg"/>
+<rect class="bar" x="618.2" y="31.0" width="6.0" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-01T23:38:50Z to 2026-12-01T23:47:28Z
+8.6 min, pass max el 21.9 deg"/>
+<rect class="bar" x="784.7" y="31.0" width="5.4" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EAST
+2026-12-02T03:37:07Z to 2026-12-02T03:44:52Z
+7.8 min, pass max el 54.5 deg"/>
+<rect class="bar" x="853.1" y="31.0" width="2.2" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-WEST
+2026-12-02T05:15:05Z to 2026-12-02T05:18:14Z
+3.1 min, pass max el 21.3 deg"/>
+<rect class="bar" x="918.2" y="31.0" width="4.4" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-WEST
+2026-12-02T06:48:11Z to 2026-12-02T06:54:25Z
+6.2 min, pass max el 22.2 deg"/>
+<rect class="bar" x="999.0" y="31.0" width="6.0" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-02T08:43:54Z to 2026-12-02T08:52:30Z
+8.6 min, pass max el 22.1 deg"/>
+<rect class="bar" x="1011.4" y="31.0" width="4.6" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-EQUATOR
+2026-12-02T09:01:37Z to 2026-12-02T09:08:12Z
+6.6 min, pass max el 25.8 deg"/>
+<rect class="bar" x="1065.2" y="31.0" width="6.9" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-02T10:18:37Z to 2026-12-02T10:28:29Z
+9.9 min, pass max el 85.8 deg"/>
+<rect class="bar" x="1103.1" y="31.0" width="6.7" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-SOUTH
+2026-12-02T11:12:56Z to 2026-12-02T11:22:30Z
+9.6 min, pass max el 39.0 deg"/>
+<rect class="bar" x="1131.5" y="31.0" width="4.5" height="20.0" rx="3" style="fill:var(--s0)" data-tip="SYNTH-SSO-A on GS-NORTH/A1
+2026-12-02T11:53:33Z to 2026-12-02T12:00:00Z
+6.5 min, pass max el 28.5 deg"/>
+<line class="grid" x1="130" y1="86.0" x2="1136" y2="86.0"/>
+<text class="lbl" x="122" y="75.0" text-anchor="end">SYNTH-SSO-B</text>
+<rect class="passfill" x="143.1" y="64.0" width="6.5" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-SOUTH
+2026-12-01T12:18:43Z to 2026-12-01T12:28:01Z
+max el 45.0 deg"/>
+<rect class="passfill" x="171.4" y="64.0" width="5.2" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-01T12:59:14Z to 2026-12-01T13:06:36Z
+max el 16.2 deg"/>
+<rect class="passfill" x="237.0" y="64.0" width="3.7" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-01T14:33:11Z to 2026-12-01T14:38:27Z
+max el 9.3 deg"/>
+<rect class="passfill" x="301.8" y="64.0" width="3.6" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-01T16:05:54Z to 2026-12-01T16:11:06Z
+max el 9.2 deg"/>
+<rect class="passfill" x="311.2" y="64.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-EAST
+2026-12-01T16:19:21Z to 2026-12-01T16:26:57Z
+max el 87.8 deg"/>
+<rect class="passfill" x="366.0" y="64.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-01T17:37:45Z to 2026-12-01T17:45:01Z
+max el 15.6 deg"/>
+<rect class="passfill" x="379.7" y="64.0" width="3.1" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-WEST
+2026-12-01T17:57:25Z to 2026-12-01T18:01:53Z
+max el 15.0 deg"/>
+<rect class="passfill" x="430.6" y="64.0" width="6.3" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-01T19:10:15Z to 2026-12-01T19:19:20Z
+max el 39.2 deg"/>
+<rect class="passfill" x="444.8" y="64.0" width="4.6" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-WEST
+2026-12-01T19:30:33Z to 2026-12-01T19:37:05Z
+max el 28.1 deg"/>
+<rect class="passfill" x="485.0" y="64.0" width="5.2" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-EQUATOR
+2026-12-01T20:28:07Z to 2026-12-01T20:35:36Z
+max el 66.3 deg"/>
+<rect class="passfill" x="496.3" y="64.0" width="6.5" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-01T20:44:16Z to 2026-12-01T20:53:38Z
+max el 51.9 deg"/>
+<rect class="passfill" x="527.7" y="64.0" width="4.1" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-SOUTH
+2026-12-01T21:29:15Z to 2026-12-01T21:35:08Z
+max el 10.5 deg"/>
+<rect class="passfill" x="563.5" y="64.0" width="4.9" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-01T22:20:30Z to 2026-12-01T22:27:29Z
+max el 13.6 deg"/>
+<rect class="passfill" x="591.8" y="64.0" width="6.7" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-SOUTH
+2026-12-01T23:01:00Z to 2026-12-01T23:10:35Z
+max el 74.4 deg"/>
+<rect class="passfill" x="660.8" y="64.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-SOUTH
+2026-12-02T00:39:44Z to 2026-12-02T00:41:30Z
+max el 5.4 deg"/>
+<rect class="passfill" x="758.0" y="64.0" width="4.8" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-EAST
+2026-12-02T02:58:55Z to 2026-12-02T03:05:46Z
+max el 33.0 deg"/>
+<rect class="passfill" x="824.7" y="64.0" width="3.0" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-EAST
+2026-12-02T04:34:27Z to 2026-12-02T04:38:44Z
+max el 14.5 deg"/>
+<rect class="passfill" x="889.7" y="64.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-WEST
+2026-12-02T06:07:28Z to 2026-12-02T06:15:02Z
+max el 78.4 deg"/>
+<rect class="passfill" x="971.0" y="64.0" width="4.2" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-02T08:03:47Z to 2026-12-02T08:09:44Z
+max el 10.4 deg"/>
+<rect class="passfill" x="982.7" y="64.0" width="5.0" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-EQUATOR
+2026-12-02T08:20:35Z to 2026-12-02T08:27:48Z
+max el 44.1 deg"/>
+<rect class="passfill" x="1036.4" y="64.0" width="6.4" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-02T09:37:24Z to 2026-12-02T09:46:34Z
+max el 39.2 deg"/>
+<rect class="passfill" x="1075.0" y="64.0" width="4.1" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-SOUTH
+2026-12-02T10:32:40Z to 2026-12-02T10:38:33Z
+max el 10.2 deg"/>
+<rect class="passfill" x="1102.2" y="64.0" width="6.5" height="14.0" rx="3" data-tip="SYNTH-SSO-B visible from GS-NORTH
+2026-12-02T11:11:39Z to 2026-12-02T11:20:57Z
+max el 49.9 deg"/>
+<rect class="bar" x="143.1" y="61.0" width="6.5" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-01T12:18:44Z to 2026-12-01T12:28:01Z
+9.3 min, pass max el 45.0 deg"/>
+<rect class="bar" x="171.4" y="61.0" width="5.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T12:59:15Z to 2026-12-01T13:06:36Z
+7.3 min, pass max el 16.2 deg"/>
+<rect class="bar" x="237.0" y="61.0" width="3.7" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T14:33:12Z to 2026-12-01T14:38:27Z
+5.2 min, pass max el 9.3 deg"/>
+<rect class="bar" x="301.8" y="61.0" width="3.6" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T16:05:55Z to 2026-12-01T16:11:06Z
+5.2 min, pass max el 9.2 deg"/>
+<rect class="bar" x="311.2" y="61.0" width="5.3" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EAST
+2026-12-01T16:19:22Z to 2026-12-01T16:26:57Z
+7.6 min, pass max el 87.8 deg"/>
+<rect class="bar" x="366.0" y="61.0" width="5.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T17:37:46Z to 2026-12-01T17:45:01Z
+7.2 min, pass max el 15.6 deg"/>
+<rect class="bar" x="430.6" y="61.0" width="6.3" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T19:10:16Z to 2026-12-01T19:19:20Z
+9.1 min, pass max el 39.2 deg"/>
+<rect class="bar" x="485.0" y="61.0" width="5.2" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EQUATOR
+2026-12-01T20:28:08Z to 2026-12-01T20:35:36Z
+7.5 min, pass max el 66.3 deg"/>
+<rect class="bar" x="496.3" y="61.0" width="6.5" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T20:44:17Z to 2026-12-01T20:53:38Z
+9.3 min, pass max el 51.9 deg"/>
+<rect class="bar" x="527.7" y="61.0" width="4.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-01T21:29:16Z to 2026-12-01T21:35:08Z
+5.9 min, pass max el 10.5 deg"/>
+<rect class="bar" x="563.5" y="61.0" width="4.9" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-01T22:20:31Z to 2026-12-01T22:27:29Z
+7.0 min, pass max el 13.6 deg"/>
+<rect class="bar" x="591.8" y="61.0" width="6.7" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-01T23:01:01Z to 2026-12-01T23:10:35Z
+9.6 min, pass max el 74.4 deg"/>
+<rect class="bar" x="758.0" y="61.0" width="4.8" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EAST
+2026-12-02T02:58:56Z to 2026-12-02T03:05:46Z
+6.8 min, pass max el 33.0 deg"/>
+<rect class="bar" x="824.7" y="61.0" width="3.0" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EAST
+2026-12-02T04:34:28Z to 2026-12-02T04:38:44Z
+4.3 min, pass max el 14.5 deg"/>
+<rect class="bar" x="889.7" y="61.0" width="5.3" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-WEST
+2026-12-02T06:07:29Z to 2026-12-02T06:15:02Z
+7.5 min, pass max el 78.4 deg"/>
+<rect class="bar" x="971.0" y="61.0" width="4.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-02T08:03:48Z to 2026-12-02T08:09:44Z
+5.9 min, pass max el 10.4 deg"/>
+<rect class="bar" x="982.7" y="61.0" width="5.0" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-EQUATOR
+2026-12-02T08:20:36Z to 2026-12-02T08:27:48Z
+7.2 min, pass max el 44.1 deg"/>
+<rect class="bar" x="1036.4" y="61.0" width="6.4" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-02T09:37:25Z to 2026-12-02T09:46:34Z
+9.2 min, pass max el 39.2 deg"/>
+<rect class="bar" x="1075.0" y="61.0" width="4.1" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-SOUTH
+2026-12-02T10:32:41Z to 2026-12-02T10:38:33Z
+5.9 min, pass max el 10.2 deg"/>
+<rect class="bar" x="1102.2" y="61.0" width="6.5" height="20.0" rx="3" style="fill:var(--s1)" data-tip="SYNTH-SSO-B on GS-NORTH/A1
+2026-12-02T11:11:40Z to 2026-12-02T11:20:57Z
+9.3 min, pass max el 49.9 deg"/>
+<line class="grid" x1="130" y1="116.0" x2="1136" y2="116.0"/>
+<text class="lbl" x="122" y="105.0" text-anchor="end">SYNTH-SSO-C</text>
+<rect class="passfill" x="276.5" y="94.0" width="5.7" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-EAST
+2026-12-01T15:29:40Z to 2026-12-01T15:37:53Z
+max el 68.5 deg"/>
+<rect class="passfill" x="344.6" y="94.0" width="4.1" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-WEST
+2026-12-01T17:07:13Z to 2026-12-01T17:13:06Z
+max el 19.2 deg"/>
+<rect class="passfill" x="410.7" y="94.0" width="4.9" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-WEST
+2026-12-01T18:41:47Z to 2026-12-01T18:48:51Z
+max el 27.3 deg"/>
+<rect class="passfill" x="427.3" y="94.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-01T19:05:30Z to 2026-12-01T19:06:22Z
+max el 5.1 deg"/>
+<rect class="passfill" x="492.3" y="94.0" width="6.2" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-01T20:38:33Z to 2026-12-01T20:47:24Z
+max el 21.5 deg"/>
+<rect class="passfill" x="504.6" y="94.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-EQUATOR
+2026-12-01T20:56:10Z to 2026-12-01T21:03:32Z
+max el 32.1 deg"/>
+<rect class="passfill" x="558.9" y="94.0" width="7.2" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-01T22:13:52Z to 2026-12-01T22:24:07Z
+max el 79.8 deg"/>
+<rect class="passfill" x="597.1" y="94.0" width="6.9" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-SOUTH
+2026-12-01T23:08:36Z to 2026-12-01T23:18:26Z
+max el 36.1 deg"/>
+<rect class="passfill" x="625.6" y="94.0" width="6.6" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-01T23:49:25Z to 2026-12-01T23:58:51Z
+max el 31.5 deg"/>
+<rect class="passfill" x="663.9" y="94.0" width="6.2" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-SOUTH
+2026-12-02T00:44:17Z to 2026-12-02T00:53:06Z
+max el 22.0 deg"/>
+<rect class="passfill" x="692.2" y="94.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-02T01:24:47Z to 2026-12-02T01:32:20Z
+max el 14.9 deg"/>
+<rect class="passfill" x="758.4" y="94.0" width="4.3" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-02T02:59:26Z to 2026-12-02T03:05:39Z
+max el 10.6 deg"/>
+<rect class="passfill" x="768.1" y="94.0" width="4.1" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-EAST
+2026-12-02T03:13:23Z to 2026-12-02T03:19:18Z
+max el 18.9 deg"/>
+<rect class="passfill" x="823.7" y="94.0" width="4.9" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-02T04:32:56Z to 2026-12-02T04:40:00Z
+max el 13.1 deg"/>
+<rect class="passfill" x="834.3" y="94.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-EAST
+2026-12-02T04:48:06Z to 2026-12-02T04:55:22Z
+max el 30.6 deg"/>
+<rect class="passfill" x="888.9" y="94.0" width="6.3" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-02T06:06:15Z to 2026-12-02T06:15:16Z
+max el 25.0 deg"/>
+<rect class="passfill" x="902.5" y="94.0" width="5.6" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-WEST
+2026-12-02T06:25:47Z to 2026-12-02T06:33:50Z
+max el 51.6 deg"/>
+<rect class="passfill" x="945.8" y="94.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-EQUATOR
+2026-12-02T07:27:40Z to 2026-12-02T07:29:42Z
+max el 10.8 deg"/>
+<rect class="passfill" x="954.8" y="94.0" width="7.1" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-02T07:40:36Z to 2026-12-02T07:50:47Z
+max el 74.3 deg"/>
+<rect class="passfill" x="970.9" y="94.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-WEST
+2026-12-02T08:03:41Z to 2026-12-02T08:05:41Z
+max el 10.7 deg"/>
+<rect class="passfill" x="1010.5" y="94.0" width="4.8" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-EQUATOR
+2026-12-02T09:00:19Z to 2026-12-02T09:07:13Z
+max el 26.2 deg"/>
+<rect class="passfill" x="1021.9" y="94.0" width="6.6" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-02T09:16:44Z to 2026-12-02T09:26:13Z
+max el 29.4 deg"/>
+<rect class="passfill" x="1052.1" y="94.0" width="6.7" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-SOUTH
+2026-12-02T09:59:50Z to 2026-12-02T10:09:22Z
+max el 31.3 deg"/>
+<rect class="passfill" x="1091.1" y="94.0" width="3.5" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-NORTH
+2026-12-02T10:55:44Z to 2026-12-02T11:00:44Z
+max el 8.0 deg"/>
+<rect class="passfill" x="1118.8" y="94.0" width="6.4" height="14.0" rx="3" data-tip="SYNTH-SSO-C visible from GS-SOUTH
+2026-12-02T11:35:24Z to 2026-12-02T11:44:35Z
+max el 24.6 deg"/>
+<rect class="bar" x="492.3" y="91.0" width="6.2" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A2
+2026-12-01T20:38:34Z to 2026-12-01T20:47:24Z
+8.8 min, pass max el 21.5 deg"/>
+<rect class="bar" x="558.9" y="91.0" width="7.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A2
+2026-12-01T22:13:53Z to 2026-12-01T22:24:07Z
+10.2 min, pass max el 79.8 deg"/>
+<rect class="bar" x="625.6" y="91.0" width="6.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-01T23:49:26Z to 2026-12-01T23:58:51Z
+9.4 min, pass max el 31.5 deg"/>
+<rect class="bar" x="663.9" y="91.0" width="6.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-SOUTH
+2026-12-02T00:44:18Z to 2026-12-02T00:53:06Z
+8.8 min, pass max el 22.0 deg"/>
+<rect class="bar" x="692.3" y="91.0" width="5.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-02T01:24:53Z to 2026-12-02T01:32:14Z
+7.3 min, pass max el 14.9 deg"/>
+<rect class="bar" x="888.9" y="91.0" width="6.3" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A2
+2026-12-02T06:06:15Z to 2026-12-02T06:15:16Z
+9.0 min, pass max el 25.0 deg"/>
+<rect class="bar" x="902.5" y="91.0" width="5.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-WEST
+2026-12-02T06:25:48Z to 2026-12-02T06:33:50Z
+8.0 min, pass max el 51.6 deg"/>
+<rect class="bar" x="954.8" y="91.0" width="7.1" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-02T07:40:37Z to 2026-12-02T07:50:47Z
+10.2 min, pass max el 74.3 deg"/>
+<rect class="bar" x="1022.0" y="91.0" width="6.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-NORTH/A1
+2026-12-02T09:16:45Z to 2026-12-02T09:26:13Z
+9.5 min, pass max el 29.4 deg"/>
+<rect class="bar" x="1052.1" y="91.0" width="6.6" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-SOUTH
+2026-12-02T09:59:51Z to 2026-12-02T10:09:22Z
+9.5 min, pass max el 31.3 deg"/>
+<rect class="bar" x="1118.8" y="91.0" width="6.4" height="20.0" rx="3" style="fill:var(--s2)" data-tip="SYNTH-SSO-C on GS-SOUTH
+2026-12-02T11:35:25Z to 2026-12-02T11:44:35Z
+9.2 min, pass max el 24.6 deg"/>
+<line class="grid" x1="130" y1="146.0" x2="1136" y2="146.0"/>
+<text class="lbl" x="122" y="135.0" text-anchor="end">SYNTH-MID-A</text>
+<rect class="passfill" x="136.3" y="124.0" width="4.1" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EQUATOR
+2026-12-01T12:08:58Z to 2026-12-01T12:14:54Z
+max el 19.1 deg"/>
+<rect class="passfill" x="158.5" y="124.0" width="7.3" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-SOUTH
+2026-12-01T12:40:48Z to 2026-12-01T12:51:12Z
+max el 87.3 deg"/>
+<rect class="passfill" x="179.3" y="124.0" width="5.8" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-WEST
+2026-12-01T13:10:30Z to 2026-12-01T13:18:46Z
+max el 85.5 deg"/>
+<rect class="passfill" x="186.4" y="124.0" width="2.8" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EAST
+2026-12-01T13:20:46Z to 2026-12-01T13:24:50Z
+max el 13.2 deg"/>
+<rect class="passfill" x="205.5" y="124.0" width="4.4" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EQUATOR
+2026-12-01T13:48:07Z to 2026-12-01T13:54:26Z
+max el 21.1 deg"/>
+<rect class="passfill" x="228.5" y="124.0" width="5.6" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-SOUTH
+2026-12-01T14:21:02Z to 2026-12-01T14:29:03Z
+max el 16.3 deg"/>
+<rect class="passfill" x="250.3" y="124.0" width="3.5" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-WEST
+2026-12-01T14:52:13Z to 2026-12-01T14:57:10Z
+max el 15.3 deg"/>
+<rect class="passfill" x="257.5" y="124.0" width="2.0" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EAST
+2026-12-01T15:02:27Z to 2026-12-01T15:05:21Z
+max el 11.5 deg"/>
+<rect class="passfill" x="326.4" y="124.0" width="5.0" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EAST
+2026-12-01T16:41:04Z to 2026-12-01T16:48:10Z
+max el 26.7 deg"/>
+<rect class="passfill" x="395.7" y="124.0" width="5.6" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EAST
+2026-12-01T18:20:20Z to 2026-12-01T18:28:20Z
+max el 50.4 deg"/>
+<rect class="passfill" x="461.4" y="124.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-WEST
+2026-12-01T19:54:19Z to 2026-12-01T20:01:41Z
+max el 30.5 deg"/>
+<rect class="passfill" x="530.9" y="124.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-WEST
+2026-12-01T21:33:50Z to 2026-12-01T21:41:10Z
+max el 31.2 deg"/>
+<rect class="passfill" x="638.0" y="124.0" width="3.9" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EQUATOR
+2026-12-02T00:07:09Z to 2026-12-02T00:12:43Z
+max el 17.5 deg"/>
+<rect class="passfill" x="707.0" y="124.0" width="4.6" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EQUATOR
+2026-12-02T01:45:59Z to 2026-12-02T01:52:34Z
+max el 23.1 deg"/>
+<rect class="passfill" x="854.1" y="124.0" width="2.7" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-NORTH
+2026-12-02T05:16:27Z to 2026-12-02T05:20:15Z
+max el 6.7 deg"/>
+<rect class="passfill" x="881.2" y="124.0" width="6.9" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-SOUTH
+2026-12-02T05:55:18Z to 2026-12-02T06:05:06Z
+max el 36.2 deg"/>
+<rect class="passfill" x="921.6" y="124.0" width="4.6" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-NORTH
+2026-12-02T06:53:05Z to 2026-12-02T06:59:43Z
+max el 11.5 deg"/>
+<rect class="passfill" x="950.6" y="124.0" width="7.2" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-SOUTH
+2026-12-02T07:34:33Z to 2026-12-02T07:44:48Z
+max el 50.8 deg"/>
+<rect class="passfill" x="990.3" y="124.0" width="4.5" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-NORTH
+2026-12-02T08:31:22Z to 2026-12-02T08:37:47Z
+max el 10.9 deg"/>
+<rect class="passfill" x="1020.8" y="124.0" width="6.7" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-SOUTH
+2026-12-02T09:15:07Z to 2026-12-02T09:24:41Z
+max el 27.2 deg"/>
+<rect class="passfill" x="1047.3" y="124.0" width="5.4" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EAST
+2026-12-02T09:52:59Z to 2026-12-02T10:00:45Z
+max el 40.6 deg"/>
+<rect class="passfill" x="1060.2" y="124.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-NORTH
+2026-12-02T10:11:28Z to 2026-12-02T10:13:39Z
+max el 5.5 deg"/>
+<rect class="passfill" x="1090.8" y="124.0" width="7.0" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-SOUTH
+2026-12-02T10:55:18Z to 2026-12-02T11:05:15Z
+max el 35.9 deg"/>
+<rect class="passfill" x="1113.2" y="124.0" width="3.1" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-WEST
+2026-12-02T11:27:22Z to 2026-12-02T11:31:49Z
+max el 14.2 deg"/>
+<rect class="passfill" x="1117.0" y="124.0" width="5.2" height="14.0" rx="3" data-tip="SYNTH-MID-A visible from GS-EAST
+2026-12-02T11:32:47Z to 2026-12-02T11:40:10Z
+max el 30.5 deg"/>
+<rect class="bar" x="179.3" y="121.0" width="5.8" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-WEST
+2026-12-01T13:10:31Z to 2026-12-01T13:18:46Z
+8.2 min, pass max el 85.5 deg"/>
+<rect class="bar" x="228.5" y="121.0" width="5.6" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-01T14:21:03Z to 2026-12-01T14:29:03Z
+8.0 min, pass max el 16.3 deg"/>
+<rect class="bar" x="326.4" y="121.0" width="4.9" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-01T16:41:05Z to 2026-12-01T16:48:10Z
+7.1 min, pass max el 26.7 deg"/>
+<rect class="bar" x="395.7" y="121.0" width="5.6" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-01T18:20:21Z to 2026-12-01T18:28:20Z
+8.0 min, pass max el 50.4 deg"/>
+<rect class="bar" x="530.9" y="121.0" width="5.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-WEST
+2026-12-01T21:33:51Z to 2026-12-01T21:41:10Z
+7.3 min, pass max el 31.2 deg"/>
+<rect class="bar" x="708.3" y="121.0" width="2.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EQUATOR
+2026-12-02T01:47:47Z to 2026-12-02T01:50:47Z
+3.0 min, pass max el 23.1 deg"/>
+<rect class="bar" x="881.2" y="121.0" width="6.8" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T05:55:19Z to 2026-12-02T06:05:06Z
+9.8 min, pass max el 36.2 deg"/>
+<rect class="bar" x="921.6" y="121.0" width="4.6" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-NORTH/A1
+2026-12-02T06:53:06Z to 2026-12-02T06:59:43Z
+6.6 min, pass max el 11.5 deg"/>
+<rect class="bar" x="950.6" y="121.0" width="7.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T07:34:34Z to 2026-12-02T07:44:48Z
+10.2 min, pass max el 50.8 deg"/>
+<rect class="bar" x="1020.8" y="121.0" width="6.7" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T09:15:08Z to 2026-12-02T09:24:41Z
+9.6 min, pass max el 27.2 deg"/>
+<rect class="bar" x="1047.3" y="121.0" width="5.4" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-02T09:53:00Z to 2026-12-02T10:00:45Z
+7.8 min, pass max el 40.6 deg"/>
+<rect class="bar" x="1090.8" y="121.0" width="6.9" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-SOUTH
+2026-12-02T10:55:19Z to 2026-12-02T11:05:15Z
+9.9 min, pass max el 35.9 deg"/>
+<rect class="bar" x="1117.0" y="121.0" width="5.1" height="20.0" rx="3" style="fill:var(--s3)" data-tip="SYNTH-MID-A on GS-EAST
+2026-12-02T11:32:48Z to 2026-12-02T11:40:10Z
+7.4 min, pass max el 30.5 deg"/>
+<line class="grid" x1="130" y1="176.0" x2="1136" y2="176.0"/>
+<text class="lbl" x="122" y="165.0" text-anchor="end">SYNTH-MID-B</text>
+<rect class="passfill" x="139.2" y="154.0" width="3.4" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EQUATOR
+2026-12-01T12:13:14Z to 2026-12-01T12:18:06Z
+max el 15.2 deg"/>
+<rect class="passfill" x="207.9" y="154.0" width="4.9" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EQUATOR
+2026-12-01T13:51:31Z to 2026-12-01T13:58:29Z
+max el 26.5 deg"/>
+<rect class="passfill" x="355.3" y="154.0" width="2.4" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-NORTH
+2026-12-01T17:22:26Z to 2026-12-01T17:25:53Z
+max el 6.4 deg"/>
+<rect class="passfill" x="382.3" y="154.0" width="6.8" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-SOUTH
+2026-12-01T18:01:06Z to 2026-12-01T18:10:48Z
+max el 33.2 deg"/>
+<rect class="passfill" x="422.7" y="154.0" width="4.6" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-NORTH
+2026-12-01T18:58:54Z to 2026-12-01T19:05:29Z
+max el 11.3 deg"/>
+<rect class="passfill" x="451.5" y="154.0" width="7.2" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-SOUTH
+2026-12-01T19:40:14Z to 2026-12-01T19:50:31Z
+max el 53.9 deg"/>
+<rect class="passfill" x="491.3" y="154.0" width="4.5" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-NORTH
+2026-12-01T20:37:07Z to 2026-12-01T20:43:37Z
+max el 11.1 deg"/>
+<rect class="passfill" x="521.8" y="154.0" width="6.7" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-SOUTH
+2026-12-01T21:20:47Z to 2026-12-01T21:30:22Z
+max el 27.5 deg"/>
+<rect class="passfill" x="548.3" y="154.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EAST
+2026-12-01T21:58:48Z to 2026-12-01T22:06:25Z
+max el 36.4 deg"/>
+<rect class="passfill" x="561.0" y="154.0" width="1.9" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-NORTH
+2026-12-01T22:16:59Z to 2026-12-01T22:19:45Z
+max el 5.9 deg"/>
+<rect class="passfill" x="591.8" y="154.0" width="6.9" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-SOUTH
+2026-12-01T23:01:00Z to 2026-12-01T23:10:55Z
+max el 34.6 deg"/>
+<rect class="passfill" x="614.5" y="154.0" width="2.5" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-WEST
+2026-12-01T23:33:33Z to 2026-12-01T23:37:10Z
+max el 12.6 deg"/>
+<rect class="passfill" x="617.9" y="154.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EAST
+2026-12-01T23:38:24Z to 2026-12-01T23:45:56Z
+max el 32.7 deg"/>
+<rect class="passfill" x="638.8" y="154.0" width="4.8" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EQUATOR
+2026-12-02T00:08:18Z to 2026-12-02T00:15:10Z
+max el 25.4 deg"/>
+<rect class="passfill" x="661.4" y="154.0" width="7.2" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-SOUTH
+2026-12-02T00:40:37Z to 2026-12-02T00:50:59Z
+max el 74.7 deg"/>
+<rect class="passfill" x="682.1" y="154.0" width="5.7" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-WEST
+2026-12-02T01:10:20Z to 2026-12-02T01:18:33Z
+max el 68.0 deg"/>
+<rect class="passfill" x="689.6" y="154.0" width="2.5" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EAST
+2026-12-02T01:20:58Z to 2026-12-02T01:24:33Z
+max el 12.4 deg"/>
+<rect class="passfill" x="708.8" y="154.0" width="3.6" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EQUATOR
+2026-12-02T01:48:31Z to 2026-12-02T01:53:37Z
+max el 15.8 deg"/>
+<rect class="passfill" x="731.6" y="154.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-SOUTH
+2026-12-02T02:21:06Z to 2026-12-02T02:28:24Z
+max el 13.3 deg"/>
+<rect class="passfill" x="753.6" y="154.0" width="2.9" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-WEST
+2026-12-02T02:52:33Z to 2026-12-02T02:56:42Z
+max el 13.4 deg"/>
+<rect class="passfill" x="760.3" y="154.0" width="2.4" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EAST
+2026-12-02T03:02:11Z to 2026-12-02T03:05:33Z
+max el 12.1 deg"/>
+<rect class="passfill" x="829.2" y="154.0" width="5.2" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EAST
+2026-12-02T04:40:48Z to 2026-12-02T04:48:12Z
+max el 30.8 deg"/>
+<rect class="passfill" x="898.6" y="154.0" width="5.4" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-EAST
+2026-12-02T06:20:14Z to 2026-12-02T06:27:59Z
+max el 40.0 deg"/>
+<rect class="passfill" x="964.2" y="154.0" width="5.4" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-WEST
+2026-12-02T07:54:01Z to 2026-12-02T08:01:42Z
+max el 36.7 deg"/>
+<rect class="passfill" x="1033.9" y="154.0" width="4.7" height="14.0" rx="3" data-tip="SYNTH-MID-B visible from GS-WEST
+2026-12-02T09:33:52Z to 2026-12-02T09:40:38Z
+max el 24.7 deg"/>
+<rect class="bar" x="139.3" y="151.0" width="3.4" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EQUATOR
+2026-12-01T12:13:15Z to 2026-12-01T12:18:06Z
+4.8 min, pass max el 15.2 deg"/>
+<rect class="bar" x="207.9" y="151.0" width="4.9" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EQUATOR
+2026-12-01T13:51:32Z to 2026-12-01T13:58:29Z
+7.0 min, pass max el 26.5 deg"/>
+<rect class="bar" x="382.3" y="151.0" width="6.8" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-SOUTH
+2026-12-01T18:01:07Z to 2026-12-01T18:10:48Z
+9.7 min, pass max el 33.2 deg"/>
+<rect class="bar" x="422.7" y="151.0" width="4.6" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-NORTH/A2
+2026-12-01T18:58:55Z to 2026-12-01T19:05:29Z
+6.6 min, pass max el 11.3 deg"/>
+<rect class="bar" x="451.5" y="151.0" width="7.2" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-SOUTH
+2026-12-01T19:40:15Z to 2026-12-01T19:50:31Z
+10.3 min, pass max el 53.9 deg"/>
+<rect class="bar" x="548.3" y="151.0" width="5.3" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-01T21:58:49Z to 2026-12-01T22:06:25Z
+7.6 min, pass max el 36.4 deg"/>
+<rect class="bar" x="617.9" y="151.0" width="5.3" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-01T23:38:25Z to 2026-12-01T23:45:56Z
+7.5 min, pass max el 32.7 deg"/>
+<rect class="bar" x="638.8" y="151.0" width="4.8" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EQUATOR
+2026-12-02T00:08:19Z to 2026-12-02T00:15:10Z
+6.8 min, pass max el 25.4 deg"/>
+<rect class="bar" x="682.1" y="151.0" width="5.7" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-WEST
+2026-12-02T01:10:21Z to 2026-12-02T01:18:33Z
+8.2 min, pass max el 68.0 deg"/>
+<rect class="bar" x="731.6" y="151.0" width="5.1" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-SOUTH
+2026-12-02T02:21:07Z to 2026-12-02T02:28:24Z
+7.3 min, pass max el 13.3 deg"/>
+<rect class="bar" x="831.2" y="151.0" width="2.1" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-02T04:43:44Z to 2026-12-02T04:46:44Z
+3.0 min, pass max el 30.8 deg"/>
+<rect class="bar" x="898.6" y="151.0" width="5.4" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-EAST
+2026-12-02T06:20:15Z to 2026-12-02T06:27:59Z
+7.7 min, pass max el 40.0 deg"/>
+<rect class="bar" x="964.2" y="151.0" width="5.4" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-WEST
+2026-12-02T07:54:02Z to 2026-12-02T08:01:42Z
+7.7 min, pass max el 36.7 deg"/>
+<rect class="bar" x="1033.9" y="151.0" width="4.7" height="20.0" rx="3" style="fill:var(--s4)" data-tip="SYNTH-MID-B on GS-WEST
+2026-12-02T09:33:53Z to 2026-12-02T09:40:38Z
+6.8 min, pass max el 24.7 deg"/>
+<line class="grid" x1="130" y1="206.0" x2="1136" y2="206.0"/>
+<text class="lbl" x="122" y="195.0" text-anchor="end">SYNTH-POLAR-A</text>
+<rect class="passfill" x="140.7" y="184.0" width="5.4" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-EAST
+2026-12-01T12:15:21Z to 2026-12-01T12:23:04Z
+max el 28.9 deg"/>
+<rect class="passfill" x="209.0" y="184.0" width="4.7" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-EAST
+2026-12-01T13:53:07Z to 2026-12-01T13:59:47Z
+max el 21.3 deg"/>
+<rect class="passfill" x="265.9" y="184.0" width="2.1" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-01T15:14:28Z to 2026-12-01T15:17:32Z
+max el 6.0 deg"/>
+<rect class="passfill" x="277.1" y="184.0" width="6.2" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-WEST
+2026-12-01T15:30:34Z to 2026-12-01T15:39:25Z
+max el 78.9 deg"/>
+<rect class="passfill" x="330.8" y="184.0" width="6.2" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-01T16:47:25Z to 2026-12-01T16:56:17Z
+max el 19.3 deg"/>
+<rect class="passfill" x="386.3" y="184.0" width="5.8" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-EQUATOR
+2026-12-01T18:06:51Z to 2026-12-01T18:15:13Z
+max el 42.4 deg"/>
+<rect class="passfill" x="397.7" y="184.0" width="7.6" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-01T18:23:14Z to 2026-12-01T18:34:03Z
+max el 65.3 deg"/>
+<rect class="passfill" x="429.5" y="184.0" width="4.5" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-SOUTH
+2026-12-01T19:08:45Z to 2026-12-01T19:15:12Z
+max el 10.3 deg"/>
+<rect class="passfill" x="466.2" y="184.0" width="7.2" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-01T20:01:16Z to 2026-12-01T20:11:37Z
+max el 34.5 deg"/>
+<rect class="passfill" x="495.5" y="184.0" width="7.7" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-SOUTH
+2026-12-01T20:43:12Z to 2026-12-01T20:54:12Z
+max el 83.2 deg"/>
+<rect class="passfill" x="536.2" y="184.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-01T21:41:30Z to 2026-12-01T21:49:02Z
+max el 12.5 deg"/>
+<rect class="passfill" x="566.0" y="184.0" width="3.9" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-SOUTH
+2026-12-01T22:24:04Z to 2026-12-01T22:29:43Z
+max el 8.6 deg"/>
+<rect class="passfill" x="608.0" y="184.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-01T23:24:10Z to 2026-12-01T23:25:53Z
+max el 5.3 deg"/>
+<rect class="passfill" x="665.2" y="184.0" width="6.0" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-EAST
+2026-12-02T00:46:09Z to 2026-12-02T00:54:41Z
+max el 49.2 deg"/>
+<rect class="passfill" x="735.1" y="184.0" width="2.8" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-EAST
+2026-12-02T02:26:08Z to 2026-12-02T02:30:10Z
+max el 12.8 deg"/>
+<rect class="passfill" x="746.3" y="184.0" width="4.2" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-02T02:42:14Z to 2026-12-02T02:48:17Z
+max el 9.2 deg"/>
+<rect class="passfill" x="800.5" y="184.0" width="6.1" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-WEST
+2026-12-02T03:59:48Z to 2026-12-02T04:08:32Z
+max el 58.7 deg"/>
+<rect class="passfill" x="814.4" y="184.0" width="6.7" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-02T04:19:36Z to 2026-12-02T04:29:15Z
+max el 23.9 deg"/>
+<rect class="passfill" x="830.0" y="184.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-EQUATOR
+2026-12-02T04:41:59Z to 2026-12-02T04:43:50Z
+max el 10.6 deg"/>
+<rect class="passfill" x="882.5" y="184.0" width="7.6" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-02T05:57:07Z to 2026-12-02T06:08:01Z
+max el 81.0 deg"/>
+<rect class="passfill" x="895.9" y="184.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-EQUATOR
+2026-12-02T06:16:17Z to 2026-12-02T06:23:53Z
+max el 28.4 deg"/>
+<rect class="passfill" x="921.5" y="184.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-SOUTH
+2026-12-02T06:52:59Z to 2026-12-02T07:00:16Z
+max el 11.8 deg"/>
+<rect class="passfill" x="950.7" y="184.0" width="6.8" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-02T07:34:47Z to 2026-12-02T07:44:35Z
+max el 28.0 deg"/>
+<rect class="passfill" x="988.7" y="184.0" width="7.7" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-SOUTH
+2026-12-02T08:29:08Z to 2026-12-02T08:40:06Z
+max el 73.6 deg"/>
+<rect class="passfill" x="1019.3" y="184.0" width="4.1" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-NORTH
+2026-12-02T09:12:56Z to 2026-12-02T09:18:45Z
+max el 9.2 deg"/>
+<rect class="passfill" x="1058.4" y="184.0" width="3.2" height="14.0" rx="3" data-tip="SYNTH-POLAR-A visible from GS-SOUTH
+2026-12-02T10:08:54Z to 2026-12-02T10:13:26Z
+max el 7.3 deg"/>
+<rect class="bar" x="277.1" y="181.0" width="6.2" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-WEST
+2026-12-01T15:30:35Z to 2026-12-01T15:39:25Z
+8.8 min, pass max el 78.9 deg"/>
+<rect class="bar" x="330.8" y="181.0" width="6.2" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A2
+2026-12-01T16:47:26Z to 2026-12-01T16:56:17Z
+8.8 min, pass max el 19.3 deg"/>
+<rect class="bar" x="397.7" y="181.0" width="7.5" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A2
+2026-12-01T18:23:15Z to 2026-12-01T18:34:03Z
+10.8 min, pass max el 65.3 deg"/>
+<rect class="bar" x="466.2" y="181.0" width="7.2" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A1
+2026-12-01T20:01:17Z to 2026-12-01T20:11:37Z
+10.3 min, pass max el 34.5 deg"/>
+<rect class="bar" x="495.5" y="181.0" width="7.7" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-SOUTH
+2026-12-01T20:43:13Z to 2026-12-01T20:54:12Z
+11.0 min, pass max el 83.2 deg"/>
+<rect class="bar" x="667.2" y="181.0" width="2.1" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-EAST
+2026-12-02T00:48:54Z to 2026-12-02T00:51:54Z
+3.0 min, pass max el 49.2 deg"/>
+<rect class="bar" x="800.5" y="181.0" width="6.1" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-WEST
+2026-12-02T03:59:49Z to 2026-12-02T04:08:32Z
+8.7 min, pass max el 58.7 deg"/>
+<rect class="bar" x="814.4" y="181.0" width="6.7" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A1
+2026-12-02T04:19:37Z to 2026-12-02T04:29:15Z
+9.6 min, pass max el 23.9 deg"/>
+<rect class="bar" x="882.5" y="181.0" width="7.6" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A1
+2026-12-02T05:57:08Z to 2026-12-02T06:08:01Z
+10.9 min, pass max el 81.0 deg"/>
+<rect class="bar" x="950.7" y="181.0" width="6.8" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-NORTH/A2
+2026-12-02T07:34:48Z to 2026-12-02T07:44:35Z
+9.8 min, pass max el 28.0 deg"/>
+<rect class="bar" x="988.7" y="181.0" width="7.6" height="20.0" rx="3" style="fill:var(--s5)" data-tip="SYNTH-POLAR-A on GS-SOUTH
+2026-12-02T08:29:09Z to 2026-12-02T08:40:06Z
+10.9 min, pass max el 73.6 deg"/>
+<line class="grid" x1="130" y1="236.0" x2="1136" y2="236.0"/>
+<text class="lbl" x="122" y="225.0" text-anchor="end">SYNTH-INCL-A</text>
+<rect class="passfill" x="148.9" y="214.0" width="2.0" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-SOUTH
+2026-12-01T12:27:02Z to 2026-12-01T12:29:57Z
+max el 5.6 deg"/>
+<rect class="passfill" x="174.9" y="214.0" width="7.0" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-EAST
+2026-12-01T13:04:19Z to 2026-12-01T13:14:24Z
+max el 52.3 deg"/>
+<rect class="passfill" x="185.5" y="214.0" width="8.8" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-01T13:19:28Z to 2026-12-01T13:32:07Z
+max el 76.9 deg"/>
+<rect class="passfill" x="244.9" y="214.0" width="4.3" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-WEST
+2026-12-01T14:44:29Z to 2026-12-01T14:50:42Z
+max el 16.1 deg"/>
+<rect class="passfill" x="247.5" y="214.0" width="5.3" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-EAST
+2026-12-01T14:48:12Z to 2026-12-01T14:55:49Z
+max el 20.0 deg"/>
+<rect class="passfill" x="257.1" y="214.0" width="8.7" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-01T15:01:55Z to 2026-12-01T15:14:18Z
+max el 55.7 deg"/>
+<rect class="passfill" x="295.2" y="214.0" width="4.8" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-SOUTH
+2026-12-01T15:56:24Z to 2026-12-01T16:03:15Z
+max el 9.1 deg"/>
+<rect class="passfill" x="314.7" y="214.0" width="7.1" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-WEST
+2026-12-01T16:24:24Z to 2026-12-01T16:34:30Z
+max el 50.4 deg"/>
+<rect class="passfill" x="328.7" y="214.0" width="7.3" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-01T16:44:24Z to 2026-12-01T16:54:49Z
+max el 21.3 deg"/>
+<rect class="passfill" x="341.4" y="214.0" width="7.3" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-EQUATOR
+2026-12-01T17:02:38Z to 2026-12-01T17:13:04Z
+max el 83.4 deg"/>
+<rect class="passfill" x="365.9" y="214.0" width="8.6" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-SOUTH
+2026-12-01T17:37:35Z to 2026-12-01T17:49:50Z
+max el 40.0 deg"/>
+<rect class="passfill" x="402.1" y="214.0" width="1.5" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-01T18:29:28Z to 2026-12-01T18:30:41Z
+max el 5.1 deg"/>
+<rect class="passfill" x="437.5" y="214.0" width="8.1" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-SOUTH
+2026-12-01T19:20:09Z to 2026-12-01T19:31:44Z
+max el 31.1 deg"/>
+<rect class="passfill" x="542.9" y="214.0" width="5.1" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-EAST
+2026-12-01T21:51:04Z to 2026-12-01T21:58:24Z
+max el 18.9 deg"/>
+<rect class="passfill" x="613.7" y="214.0" width="7.1" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-EAST
+2026-12-01T23:32:20Z to 2026-12-01T23:42:32Z
+max el 56.4 deg"/>
+<rect class="passfill" x="683.5" y="214.0" width="6.7" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-WEST
+2026-12-02T01:12:17Z to 2026-12-02T01:21:48Z
+max el 35.3 deg"/>
+<rect class="passfill" x="755.3" y="214.0" width="5.7" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-WEST
+2026-12-02T02:55:03Z to 2026-12-02T03:03:13Z
+max el 23.6 deg"/>
+<rect class="passfill" x="797.3" y="214.0" width="3.8" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-EQUATOR
+2026-12-02T03:55:10Z to 2026-12-02T04:00:37Z
+max el 14.3 deg"/>
+<rect class="passfill" x="867.3" y="214.0" width="6.5" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-EQUATOR
+2026-12-02T05:35:19Z to 2026-12-02T05:44:34Z
+max el 32.8 deg"/>
+<rect class="passfill" x="879.6" y="214.0" width="5.6" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-02T05:53:02Z to 2026-12-02T06:01:03Z
+max el 12.1 deg"/>
+<rect class="passfill" x="948.9" y="214.0" width="8.2" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-02T07:32:11Z to 2026-12-02T07:43:56Z
+max el 35.3 deg"/>
+<rect class="passfill" x="979.1" y="214.0" width="8.3" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-SOUTH
+2026-12-02T08:15:20Z to 2026-12-02T08:27:09Z
+max el 34.4 deg"/>
+<rect class="passfill" x="1019.8" y="214.0" width="8.8" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-02T09:13:42Z to 2026-12-02T09:26:19Z
+max el 82.0 deg"/>
+<rect class="passfill" x="1050.4" y="214.0" width="8.5" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-SOUTH
+2026-12-02T09:57:29Z to 2026-12-02T10:09:37Z
+max el 36.8 deg"/>
+<rect class="passfill" x="1091.5" y="214.0" width="8.8" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-NORTH
+2026-12-02T10:56:20Z to 2026-12-02T11:08:56Z
+max el 65.4 deg"/>
+<rect class="passfill" x="1125.1" y="214.0" width="4.5" height="14.0" rx="3" data-tip="SYNTH-INCL-A visible from GS-SOUTH
+2026-12-02T11:44:20Z to 2026-12-02T11:50:43Z
+max el 8.5 deg"/>
+<rect class="bar" x="185.5" y="211.0" width="8.8" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A2
+2026-12-01T13:19:29Z to 2026-12-01T13:32:07Z
+12.6 min, pass max el 76.9 deg"/>
+<rect class="bar" x="257.1" y="211.0" width="8.6" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A1
+2026-12-01T15:01:56Z to 2026-12-01T15:14:18Z
+12.4 min, pass max el 55.7 deg"/>
+<rect class="bar" x="438.1" y="211.0" width="6.9" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-SOUTH
+2026-12-01T19:21:04Z to 2026-12-01T19:30:53Z
+9.8 min, pass max el 31.1 deg"/>
+<rect class="bar" x="1019.8" y="211.0" width="8.8" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A2
+2026-12-02T09:13:43Z to 2026-12-02T09:26:19Z
+12.6 min, pass max el 82.0 deg"/>
+<rect class="bar" x="1091.5" y="211.0" width="8.8" height="20.0" rx="3" style="fill:var(--s6)" data-tip="SYNTH-INCL-A on GS-NORTH/A2
+2026-12-02T10:56:21Z to 2026-12-02T11:08:56Z
+12.6 min, pass max el 65.4 deg"/>
+<line class="grid" x1="130" y1="266.0" x2="1136" y2="266.0"/>
+<text class="lbl" x="122" y="255.0" text-anchor="end">SYNTH-EQ-A</text>
+<rect class="passfill" x="159.6" y="244.0" width="6.0" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-01T12:42:25Z to 2026-12-01T12:51:02Z
+max el 39.3 deg"/>
+<rect class="passfill" x="232.4" y="244.0" width="5.7" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-01T14:26:30Z to 2026-12-01T14:34:42Z
+max el 31.3 deg"/>
+<rect class="passfill" x="305.0" y="244.0" width="5.6" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-01T16:10:30Z to 2026-12-01T16:18:32Z
+max el 29.2 deg"/>
+<rect class="passfill" x="377.5" y="244.0" width="5.8" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-01T17:54:18Z to 2026-12-01T18:02:34Z
+max el 32.2 deg"/>
+<rect class="passfill" x="449.9" y="244.0" width="6.1" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-01T19:37:57Z to 2026-12-01T19:46:39Z
+max el 41.5 deg"/>
+<rect class="passfill" x="522.3" y="244.0" width="6.3" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-01T21:21:35Z to 2026-12-01T21:30:40Z
+max el 60.4 deg"/>
+<rect class="passfill" x="594.8" y="244.0" width="6.4" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-01T23:05:19Z to 2026-12-01T23:14:31Z
+max el 89.3 deg"/>
+<rect class="passfill" x="667.4" y="244.0" width="6.4" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-02T00:49:10Z to 2026-12-02T00:58:17Z
+max el 65.4 deg"/>
+<rect class="passfill" x="740.0" y="244.0" width="6.3" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-02T02:33:05Z to 2026-12-02T02:42:03Z
+max el 52.7 deg"/>
+<rect class="passfill" x="812.5" y="244.0" width="6.2" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-02T04:16:58Z to 2026-12-02T04:25:53Z
+max el 50.9 deg"/>
+<rect class="passfill" x="885.0" y="244.0" width="6.3" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-02T06:00:45Z to 2026-12-02T06:09:48Z
+max el 59.2 deg"/>
+<rect class="passfill" x="957.5" y="244.0" width="6.4" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-02T07:44:30Z to 2026-12-02T07:53:41Z
+max el 79.9 deg"/>
+<rect class="passfill" x="1030.0" y="244.0" width="6.4" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-02T09:28:18Z to 2026-12-02T09:37:28Z
+max el 70.5 deg"/>
+<rect class="passfill" x="1102.7" y="244.0" width="6.2" height="14.0" rx="3" data-tip="SYNTH-EQ-A visible from GS-EQUATOR
+2026-12-02T11:12:16Z to 2026-12-02T11:21:08Z
+max el 47.3 deg"/>
+<rect class="bar" x="159.6" y="241.0" width="6.0" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T12:42:26Z to 2026-12-01T12:51:02Z
+8.6 min, pass max el 39.3 deg"/>
+<rect class="bar" x="232.4" y="241.0" width="5.7" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T14:26:31Z to 2026-12-01T14:34:42Z
+8.2 min, pass max el 31.3 deg"/>
+<rect class="bar" x="305.0" y="241.0" width="5.6" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T16:10:31Z to 2026-12-01T16:18:32Z
+8.0 min, pass max el 29.2 deg"/>
+<rect class="bar" x="377.5" y="241.0" width="5.8" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T17:54:19Z to 2026-12-01T18:02:34Z
+8.2 min, pass max el 32.2 deg"/>
+<rect class="bar" x="449.9" y="241.0" width="6.1" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T19:37:58Z to 2026-12-01T19:46:39Z
+8.7 min, pass max el 41.5 deg"/>
+<rect class="bar" x="522.3" y="241.0" width="6.3" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T21:21:36Z to 2026-12-01T21:30:40Z
+9.1 min, pass max el 60.4 deg"/>
+<rect class="bar" x="594.8" y="241.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-01T23:05:20Z to 2026-12-01T23:14:31Z
+9.2 min, pass max el 89.3 deg"/>
+<rect class="bar" x="667.4" y="241.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T00:49:11Z to 2026-12-02T00:58:17Z
+9.1 min, pass max el 65.4 deg"/>
+<rect class="bar" x="812.5" y="241.0" width="6.2" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T04:16:59Z to 2026-12-02T04:25:53Z
+8.9 min, pass max el 50.9 deg"/>
+<rect class="bar" x="885.0" y="241.0" width="6.3" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T06:00:46Z to 2026-12-02T06:09:48Z
+9.0 min, pass max el 59.2 deg"/>
+<rect class="bar" x="957.5" y="241.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T07:44:30Z to 2026-12-02T07:53:41Z
+9.2 min, pass max el 79.9 deg"/>
+<rect class="bar" x="1030.0" y="241.0" width="6.4" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T09:28:19Z to 2026-12-02T09:37:28Z
+9.2 min, pass max el 70.5 deg"/>
+<rect class="bar" x="1102.7" y="241.0" width="6.2" height="20.0" rx="3" style="fill:var(--s7)" data-tip="SYNTH-EQ-A on GS-EQUATOR
+2026-12-02T11:12:17Z to 2026-12-02T11:21:08Z
+8.8 min, pass max el 47.3 deg"/>
+</svg>
+<ul class="legend"><li><i style="background:var(--pass)"></i>visible from some station</li>
+<li>coloured bar: booked contact, labelled with station</li></ul></div>
+<h2>Demand</h2>
+<div class="card"><table><thead><tr><th>satellite</th><th class=n>priority</th><th class=n>need min</th>
+<th class=n>booked min</th><th>status</th><th class=n>contacts</th><th class=n>visible min</th>
+<th class=n>longest gap h</th></tr></thead><tbody><tr><td>SYNTH-SSO-A</td><td class=n>1</td><td class=n>150.0</td><td class=n>150.0</td><td class='good'>met</td><td class=n>20</td><td class=n>176.7</td><td class=n>3.83</td></tr><tr><td>SYNTH-SSO-B</td><td class=n>1</td><td class=n>150.0</td><td class=n>146.3</td><td class='bad'>short</td><td class=n>20</td><td class=n>159.4</td><td class=n>3.81</td></tr><tr><td>SYNTH-SSO-C</td><td class=n>2</td><td class=n>100.0</td><td class=n>100.0</td><td class='good'>met</td><td class=n>11</td><td class=n>181.9</td><td class=n>8.64</td></tr><tr><td>SYNTH-MID-A</td><td class=n>2</td><td class=n>100.0</td><td class=n>102.9</td><td class='good'>met</td><td class=n>13</td><td class=n>171.0</td><td class=n>4.11</td></tr><tr><td>SYNTH-MID-B</td><td class=n>3</td><td class=n>100.0</td><td class=n>100.9</td><td class='good'>met</td><td class=n>14</td><td class=n>167.9</td><td class=n>4.04</td></tr><tr><td>SYNTH-POLAR-A</td><td class=n>2</td><td class=n>100.0</td><td class=n>102.8</td><td class='good'>met</td><td class=n>11</td><td class=n>192.8</td><td class=n>3.91</td></tr><tr><td>SYNTH-INCL-A</td><td class=n>3</td><td class=n>60.0</td><td class=n>60.0</td><td class='good'>met</td><td class=n>5</td><td class=n>237.4</td><td class=n>13.71</td></tr><tr><td>SYNTH-EQ-A</td><td class=n>1</td><td class=n>120.0</td><td class=n>114.2</td><td class='bad'>short</td><td class=n>13</td><td class=n>123.4</td><td class=n>3.31</td></tr></tbody></table></div>
+<h2>Unmet demand</h2>
+<div class="card"><table><thead><tr><th>satellite</th><th class=n>day</th><th class=n>short min</th><th>reason</th><th>detail</th></tr></thead><tbody><tr><td>SYNTH-SSO-B</td><td class=n>0</td><td class=n>3.7</td><td>min_contact_duration</td><td class=wrap>150.9 min visible outside downtime, but only 146.3 min is in windows of &gt;= 3 min</td></tr><tr><td>SYNTH-EQ-A</td><td class=n>0</td><td class=n>5.8</td><td>station_downtime</td><td class=wrap>downtime leaves 114.4 of 123.4 visible min</td></tr></tbody></table></div>
+<h2>Contact list</h2>
+<div class="card"><table><thead><tr><th>antenna</th><th>satellite</th><th>start (UTC)</th><th>end (UTC)</th>
+<th class=n>min</th><th class=n>pass max el</th></tr></thead><tbody><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-01T12:00:00Z</td><td>2026-12-01T12:06:18Z</td><td class=n>6.3</td><td class=n>27.4</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-MID-B</td><td>2026-12-01T12:13:15Z</td><td>2026-12-01T12:18:06Z</td><td class=n>4.8</td><td class=n>15.2</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-B</td><td>2026-12-01T12:18:44Z</td><td>2026-12-01T12:28:01Z</td><td class=n>9.3</td><td class=n>45.0</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-01T12:42:26Z</td><td>2026-12-01T12:51:02Z</td><td class=n>8.6</td><td class=n>39.3</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-A</td><td>2026-12-01T12:52:04Z</td><td>2026-12-01T13:00:00Z</td><td class=n>7.9</td><td class=n>17.6</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-01T12:59:15Z</td><td>2026-12-01T13:06:36Z</td><td class=n>7.3</td><td class=n>16.2</td></tr><tr><td>GS-WEST</td><td>SYNTH-MID-A</td><td>2026-12-01T13:10:31Z</td><td>2026-12-01T13:18:46Z</td><td class=n>8.2</td><td class=n>85.5</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-INCL-A</td><td>2026-12-01T13:19:29Z</td><td>2026-12-01T13:32:07Z</td><td class=n>12.6</td><td class=n>76.9</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-01T13:32:11Z</td><td>2026-12-01T13:39:03Z</td><td class=n>6.9</td><td class=n>13.1</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-MID-B</td><td>2026-12-01T13:51:32Z</td><td>2026-12-01T13:58:29Z</td><td class=n>7.0</td><td class=n>26.5</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-A</td><td>2026-12-01T14:21:03Z</td><td>2026-12-01T14:29:03Z</td><td class=n>8.0</td><td class=n>16.3</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-01T14:26:31Z</td><td>2026-12-01T14:34:42Z</td><td class=n>8.2</td><td class=n>31.3</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-01T14:33:12Z</td><td>2026-12-01T14:38:27Z</td><td class=n>5.2</td><td class=n>9.3</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-INCL-A</td><td>2026-12-01T15:01:56Z</td><td>2026-12-01T15:14:18Z</td><td class=n>12.4</td><td class=n>55.7</td></tr><tr><td>GS-EAST</td><td>SYNTH-SSO-A</td><td>2026-12-01T15:19:46Z</td><td>2026-12-01T15:25:52Z</td><td class=n>6.1</td><td class=n>21.3</td></tr><tr><td>GS-WEST</td><td>SYNTH-POLAR-A</td><td>2026-12-01T15:30:35Z</td><td>2026-12-01T15:39:25Z</td><td class=n>8.8</td><td class=n>78.9</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-01T16:05:55Z</td><td>2026-12-01T16:11:06Z</td><td class=n>5.2</td><td class=n>9.2</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-01T16:10:31Z</td><td>2026-12-01T16:18:32Z</td><td class=n>8.0</td><td class=n>29.2</td></tr><tr><td>GS-EAST</td><td>SYNTH-SSO-B</td><td>2026-12-01T16:19:22Z</td><td>2026-12-01T16:26:57Z</td><td class=n>7.6</td><td class=n>87.8</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-01T16:38:59Z</td><td>2026-12-01T16:45:37Z</td><td class=n>6.6</td><td class=n>12.3</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-A</td><td>2026-12-01T16:41:05Z</td><td>2026-12-01T16:48:10Z</td><td class=n>7.1</td><td class=n>26.7</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-POLAR-A</td><td>2026-12-01T16:47:26Z</td><td>2026-12-01T16:56:17Z</td><td class=n>8.8</td><td class=n>19.3</td></tr><tr><td>GS-EAST</td><td>SYNTH-SSO-A</td><td>2026-12-01T16:54:16Z</td><td>2026-12-01T17:00:46Z</td><td class=n>6.5</td><td class=n>25.0</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-01T17:37:46Z</td><td>2026-12-01T17:45:01Z</td><td class=n>7.2</td><td class=n>15.6</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-01T17:54:19Z</td><td>2026-12-01T18:02:34Z</td><td class=n>8.2</td><td class=n>32.2</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-B</td><td>2026-12-01T18:01:07Z</td><td>2026-12-01T18:10:48Z</td><td class=n>9.7</td><td class=n>33.2</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-01T18:11:40Z</td><td>2026-12-01T18:20:20Z</td><td class=n>8.7</td><td class=n>24.6</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-A</td><td>2026-12-01T18:20:21Z</td><td>2026-12-01T18:28:20Z</td><td class=n>8.0</td><td class=n>50.4</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-POLAR-A</td><td>2026-12-01T18:23:15Z</td><td>2026-12-01T18:34:03Z</td><td class=n>10.8</td><td class=n>65.3</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-MID-B</td><td>2026-12-01T18:58:55Z</td><td>2026-12-01T19:05:29Z</td><td class=n>6.6</td><td class=n>11.3</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-01T19:10:16Z</td><td>2026-12-01T19:19:20Z</td><td class=n>9.1</td><td class=n>39.2</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-INCL-A</td><td>2026-12-01T19:21:04Z</td><td>2026-12-01T19:30:53Z</td><td class=n>9.8</td><td class=n>31.1</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-01T19:37:58Z</td><td>2026-12-01T19:46:39Z</td><td class=n>8.7</td><td class=n>41.5</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-B</td><td>2026-12-01T19:40:15Z</td><td>2026-12-01T19:50:31Z</td><td class=n>10.3</td><td class=n>53.9</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-01T19:45:27Z</td><td>2026-12-01T19:55:17Z</td><td class=n>9.8</td><td class=n>77.2</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-POLAR-A</td><td>2026-12-01T20:01:17Z</td><td>2026-12-01T20:11:37Z</td><td class=n>10.3</td><td class=n>34.5</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-SSO-B</td><td>2026-12-01T20:28:08Z</td><td>2026-12-01T20:35:36Z</td><td class=n>7.5</td><td class=n>66.3</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-SSO-C</td><td>2026-12-01T20:38:34Z</td><td>2026-12-01T20:47:24Z</td><td class=n>8.8</td><td class=n>21.5</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-POLAR-A</td><td>2026-12-01T20:43:13Z</td><td>2026-12-01T20:54:12Z</td><td class=n>11.0</td><td class=n>83.2</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-01T20:44:17Z</td><td>2026-12-01T20:53:38Z</td><td class=n>9.3</td><td class=n>51.9</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-SSO-A</td><td>2026-12-01T21:04:52Z</td><td>2026-12-01T21:10:58Z</td><td class=n>6.1</td><td class=n>21.7</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-01T21:21:03Z</td><td>2026-12-01T21:30:03Z</td><td class=n>9.0</td><td class=n>27.0</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-01T21:21:36Z</td><td>2026-12-01T21:30:40Z</td><td class=n>9.1</td><td class=n>60.4</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-B</td><td>2026-12-01T21:29:16Z</td><td>2026-12-01T21:35:08Z</td><td class=n>5.9</td><td class=n>10.5</td></tr><tr><td>GS-WEST</td><td>SYNTH-MID-A</td><td>2026-12-01T21:33:51Z</td><td>2026-12-01T21:41:10Z</td><td class=n>7.3</td><td class=n>31.2</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-B</td><td>2026-12-01T21:58:49Z</td><td>2026-12-01T22:06:25Z</td><td class=n>7.6</td><td class=n>36.4</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-A</td><td>2026-12-01T22:03:43Z</td><td>2026-12-01T22:12:57Z</td><td class=n>9.2</td><td class=n>32.2</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-SSO-C</td><td>2026-12-01T22:13:53Z</td><td>2026-12-01T22:24:07Z</td><td class=n>10.2</td><td class=n>79.8</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-01T22:20:31Z</td><td>2026-12-01T22:27:29Z</td><td class=n>7.0</td><td class=n>13.6</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-B</td><td>2026-12-01T23:01:01Z</td><td>2026-12-01T23:10:35Z</td><td class=n>9.6</td><td class=n>74.4</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-01T23:05:20Z</td><td>2026-12-01T23:14:31Z</td><td class=n>9.2</td><td class=n>89.3</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-B</td><td>2026-12-01T23:38:25Z</td><td>2026-12-01T23:45:56Z</td><td class=n>7.5</td><td class=n>32.7</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-A</td><td>2026-12-01T23:38:50Z</td><td>2026-12-01T23:47:28Z</td><td class=n>8.6</td><td class=n>21.9</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-C</td><td>2026-12-01T23:49:26Z</td><td>2026-12-01T23:58:51Z</td><td class=n>9.4</td><td class=n>31.5</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-MID-B</td><td>2026-12-02T00:08:19Z</td><td>2026-12-02T00:15:10Z</td><td class=n>6.8</td><td class=n>25.4</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-C</td><td>2026-12-02T00:44:18Z</td><td>2026-12-02T00:53:06Z</td><td class=n>8.8</td><td class=n>22.0</td></tr><tr><td>GS-EAST</td><td>SYNTH-POLAR-A</td><td>2026-12-02T00:48:54Z</td><td>2026-12-02T00:51:54Z</td><td class=n>3.0</td><td class=n>49.2</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-02T00:49:11Z</td><td>2026-12-02T00:58:17Z</td><td class=n>9.1</td><td class=n>65.4</td></tr><tr><td>GS-WEST</td><td>SYNTH-MID-B</td><td>2026-12-02T01:10:21Z</td><td>2026-12-02T01:18:33Z</td><td class=n>8.2</td><td class=n>68.0</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-C</td><td>2026-12-02T01:24:53Z</td><td>2026-12-02T01:32:14Z</td><td class=n>7.3</td><td class=n>14.9</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-MID-A</td><td>2026-12-02T01:47:47Z</td><td>2026-12-02T01:50:47Z</td><td class=n>3.0</td><td class=n>23.1</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-B</td><td>2026-12-02T02:21:07Z</td><td>2026-12-02T02:28:24Z</td><td class=n>7.3</td><td class=n>13.3</td></tr><tr><td>GS-EAST</td><td>SYNTH-SSO-B</td><td>2026-12-02T02:58:56Z</td><td>2026-12-02T03:05:46Z</td><td class=n>6.8</td><td class=n>33.0</td></tr><tr><td>GS-EAST</td><td>SYNTH-SSO-A</td><td>2026-12-02T03:37:07Z</td><td>2026-12-02T03:44:52Z</td><td class=n>7.8</td><td class=n>54.5</td></tr><tr><td>GS-WEST</td><td>SYNTH-POLAR-A</td><td>2026-12-02T03:59:49Z</td><td>2026-12-02T04:08:32Z</td><td class=n>8.7</td><td class=n>58.7</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-02T04:16:59Z</td><td>2026-12-02T04:25:53Z</td><td class=n>8.9</td><td class=n>50.9</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-POLAR-A</td><td>2026-12-02T04:19:37Z</td><td>2026-12-02T04:29:15Z</td><td class=n>9.6</td><td class=n>23.9</td></tr><tr><td>GS-EAST</td><td>SYNTH-SSO-B</td><td>2026-12-02T04:34:28Z</td><td>2026-12-02T04:38:44Z</td><td class=n>4.3</td><td class=n>14.5</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-B</td><td>2026-12-02T04:43:44Z</td><td>2026-12-02T04:46:44Z</td><td class=n>3.0</td><td class=n>30.8</td></tr><tr><td>GS-WEST</td><td>SYNTH-SSO-A</td><td>2026-12-02T05:15:05Z</td><td>2026-12-02T05:18:14Z</td><td class=n>3.1</td><td class=n>21.3</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-A</td><td>2026-12-02T05:55:19Z</td><td>2026-12-02T06:05:06Z</td><td class=n>9.8</td><td class=n>36.2</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-POLAR-A</td><td>2026-12-02T05:57:08Z</td><td>2026-12-02T06:08:01Z</td><td class=n>10.9</td><td class=n>81.0</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-02T06:00:46Z</td><td>2026-12-02T06:09:48Z</td><td class=n>9.0</td><td class=n>59.2</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-SSO-C</td><td>2026-12-02T06:06:15Z</td><td>2026-12-02T06:15:16Z</td><td class=n>9.0</td><td class=n>25.0</td></tr><tr><td>GS-WEST</td><td>SYNTH-SSO-B</td><td>2026-12-02T06:07:29Z</td><td>2026-12-02T06:15:02Z</td><td class=n>7.5</td><td class=n>78.4</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-B</td><td>2026-12-02T06:20:15Z</td><td>2026-12-02T06:27:59Z</td><td class=n>7.7</td><td class=n>40.0</td></tr><tr><td>GS-WEST</td><td>SYNTH-SSO-C</td><td>2026-12-02T06:25:48Z</td><td>2026-12-02T06:33:50Z</td><td class=n>8.0</td><td class=n>51.6</td></tr><tr><td>GS-WEST</td><td>SYNTH-SSO-A</td><td>2026-12-02T06:48:11Z</td><td>2026-12-02T06:54:25Z</td><td class=n>6.2</td><td class=n>22.2</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-MID-A</td><td>2026-12-02T06:53:06Z</td><td>2026-12-02T06:59:43Z</td><td class=n>6.6</td><td class=n>11.5</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-A</td><td>2026-12-02T07:34:34Z</td><td>2026-12-02T07:44:48Z</td><td class=n>10.2</td><td class=n>50.8</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-POLAR-A</td><td>2026-12-02T07:34:48Z</td><td>2026-12-02T07:44:35Z</td><td class=n>9.8</td><td class=n>28.0</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-C</td><td>2026-12-02T07:40:37Z</td><td>2026-12-02T07:50:47Z</td><td class=n>10.2</td><td class=n>74.3</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-02T07:44:30Z</td><td>2026-12-02T07:53:41Z</td><td class=n>9.2</td><td class=n>79.9</td></tr><tr><td>GS-WEST</td><td>SYNTH-MID-B</td><td>2026-12-02T07:54:02Z</td><td>2026-12-02T08:01:42Z</td><td class=n>7.7</td><td class=n>36.7</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-02T08:03:48Z</td><td>2026-12-02T08:09:44Z</td><td class=n>5.9</td><td class=n>10.4</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-SSO-B</td><td>2026-12-02T08:20:36Z</td><td>2026-12-02T08:27:48Z</td><td class=n>7.2</td><td class=n>44.1</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-POLAR-A</td><td>2026-12-02T08:29:09Z</td><td>2026-12-02T08:40:06Z</td><td class=n>10.9</td><td class=n>73.6</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-02T08:43:54Z</td><td>2026-12-02T08:52:30Z</td><td class=n>8.6</td><td class=n>22.1</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-SSO-A</td><td>2026-12-02T09:01:37Z</td><td>2026-12-02T09:08:12Z</td><td class=n>6.6</td><td class=n>25.8</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-INCL-A</td><td>2026-12-02T09:13:43Z</td><td>2026-12-02T09:26:19Z</td><td class=n>12.6</td><td class=n>82.0</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-A</td><td>2026-12-02T09:15:08Z</td><td>2026-12-02T09:24:41Z</td><td class=n>9.6</td><td class=n>27.2</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-C</td><td>2026-12-02T09:16:45Z</td><td>2026-12-02T09:26:13Z</td><td class=n>9.5</td><td class=n>29.4</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-02T09:28:19Z</td><td>2026-12-02T09:37:28Z</td><td class=n>9.2</td><td class=n>70.5</td></tr><tr><td>GS-WEST</td><td>SYNTH-MID-B</td><td>2026-12-02T09:33:53Z</td><td>2026-12-02T09:40:38Z</td><td class=n>6.8</td><td class=n>24.7</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-02T09:37:25Z</td><td>2026-12-02T09:46:34Z</td><td class=n>9.2</td><td class=n>39.2</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-A</td><td>2026-12-02T09:53:00Z</td><td>2026-12-02T10:00:45Z</td><td class=n>7.8</td><td class=n>40.6</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-C</td><td>2026-12-02T09:59:51Z</td><td>2026-12-02T10:09:22Z</td><td class=n>9.5</td><td class=n>31.3</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-02T10:18:37Z</td><td>2026-12-02T10:28:29Z</td><td class=n>9.9</td><td class=n>85.8</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-B</td><td>2026-12-02T10:32:41Z</td><td>2026-12-02T10:38:33Z</td><td class=n>5.9</td><td class=n>10.2</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-MID-A</td><td>2026-12-02T10:55:19Z</td><td>2026-12-02T11:05:15Z</td><td class=n>9.9</td><td class=n>35.9</td></tr><tr><td>GS-NORTH/A2</td><td>SYNTH-INCL-A</td><td>2026-12-02T10:56:21Z</td><td>2026-12-02T11:08:56Z</td><td class=n>12.6</td><td class=n>65.4</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-B</td><td>2026-12-02T11:11:40Z</td><td>2026-12-02T11:20:57Z</td><td class=n>9.3</td><td class=n>49.9</td></tr><tr><td>GS-EQUATOR</td><td>SYNTH-EQ-A</td><td>2026-12-02T11:12:17Z</td><td>2026-12-02T11:21:08Z</td><td class=n>8.8</td><td class=n>47.3</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-A</td><td>2026-12-02T11:12:56Z</td><td>2026-12-02T11:22:30Z</td><td class=n>9.6</td><td class=n>39.0</td></tr><tr><td>GS-EAST</td><td>SYNTH-MID-A</td><td>2026-12-02T11:32:48Z</td><td>2026-12-02T11:40:10Z</td><td class=n>7.4</td><td class=n>30.5</td></tr><tr><td>GS-SOUTH</td><td>SYNTH-SSO-C</td><td>2026-12-02T11:35:25Z</td><td>2026-12-02T11:44:35Z</td><td class=n>9.2</td><td class=n>24.6</td></tr><tr><td>GS-NORTH/A1</td><td>SYNTH-SSO-A</td><td>2026-12-02T11:53:33Z</td><td>2026-12-02T12:00:00Z</td><td class=n>6.5</td><td class=n>28.5</td></tr></tbody></table></div>
+</main><div id="tip" role="tooltip"></div><script>
+(function(){var tip=document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(function(el){
+el.addEventListener('mousemove',function(e){tip.textContent=el.getAttribute('data-tip');tip.style.display='block';
+var x=e.clientX+14,y=e.clientY+14;if(x+tip.offsetWidth>innerWidth-8)x=e.clientX-tip.offsetWidth-14;
+tip.style.left=x+'px';tip.style.top=y+'px';});
+el.addEventListener('mouseleave',function(){tip.style.display='none';});});})();
+</script></body></html>

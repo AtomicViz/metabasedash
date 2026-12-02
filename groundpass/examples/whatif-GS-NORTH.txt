@@ -1,0 +1,1 @@
+[groundpass] using bundled sample data (TLE + stations); synthetic, not real spacecraft
